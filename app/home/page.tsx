@@ -6,7 +6,10 @@ import {
 
 import { AddressPopup } from '@/components/app/address-popup';
 import { AppShell } from '@/components/app/shell';
+import { SamajDirectory } from '@/components/app/samaj-directory';
 import { firstAddressGap } from '@/lib/data/biodata';
+import { listDirectory } from '@/lib/data/directory';
+import type { DirectoryEntry } from '@/lib/data/directory';
 import { loadMemberPage } from '@/lib/data/guards';
 import { translator } from '@/lib/i18n';
 import type { CandidateSummary } from '@/lib/data/session';
@@ -28,6 +31,11 @@ export default async function HomePage() {
   const t = translator(lang);
   // The same child the banner names; the two share one check per request.
   const noAddress = await firstAddressGap(context);
+  // The directory is extra: if it cannot be read, home still opens without it.
+  const directory = await listDirectory().catch((error: unknown): DirectoryEntry[] | null => {
+    console.error('samaj directory unavailable', error);
+    return null;
+  });
 
   const name = (context.account?.display_name?.trim() || acting?.full_name || '').split(' ')[0];
   const step = acting ? nextStep(acting, t) : null;
@@ -108,6 +116,13 @@ export default async function HomePage() {
             </Link>
           ))}
         </div>
+
+        {directory && (
+          <>
+            <h2 className="admin-h2">{t('સમાજ ડિરેક્ટરી', 'Samaj directory')}</h2>
+            <SamajDirectory lang={lang} entries={directory} />
+          </>
+        )}
 
         <Link className="member-alert" href="/donate">
           <HeartHandshake size={19} />

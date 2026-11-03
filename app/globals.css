@@ -295,20 +295,6 @@ button:disabled { cursor: not-allowed; }
   box-shadow: 0 0 0 2px var(--surface);
 }
 
-/* --- Supporter credit ------------------------------------------------------ */
-/* Last thing inside the scrolling surface, so it closes the page rather than
-   competing with it. */
-.trust-credit {
-  display: flex; align-items: flex-start; justify-content: center; gap: 6px;
-  margin: 2px var(--pad) 0;
-  padding: 12px 0 16px;
-  border-top: 1px solid var(--line);
-  color: var(--ink-3);
-  font-size: 11.5px; line-height: 1.6; text-align: center;
-}
-.trust-credit > svg { flex-shrink: 0; margin-top: 2px; }
-.trust-credit b { font-weight: 600; color: var(--ink-2); }
-
 /* --- Prototype screen jumper (floating, unobtrusive) ----------------------- */
 .devjump {
   position: fixed; z-index: 60;
@@ -2164,6 +2150,66 @@ body:has(.rules-sheet[open]) { overflow: hidden; }
 .member-chips .chip.on i, .member-chips .chip[aria-pressed=true] i { background: rgb(255 255 255 / 25%); color: #fff; }
 .member-chips-rule { flex-shrink: 0; width: 1px; height: 22px; background: var(--line-strong); }
 
+/* The samaj directory on home: the tabs are member chips, the list a card. */
+.samaj-dir .member-chips { margin-top: 0; }
+.samaj-dir .member-chips .chip { cursor: pointer; }
+.samaj-dir-panel {
+  margin-top: 10px; padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--surface);
+}
+.samaj-dir-panel h3 { margin: 0 0 6px; font-size: 15.5px; font-weight: 800; line-height: 1.4; }
+.samaj-dir-panel ul { margin: 0; padding: 0; list-style: none; }
+.samaj-dir-panel li {
+  display: flex; align-items: center; gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+.samaj-dir-panel li:last-child { border-bottom: 0; padding-bottom: 2px; }
+.samaj-dir-panel li > span {
+  flex-shrink: 0;
+  display: grid; place-items: center;
+  width: 38px; height: 38px;
+  border-radius: var(--r-full);
+  background: var(--tone-tint); color: var(--tone);
+  font-size: 16px; font-weight: 800;
+}
+.samaj-dir-panel li > div { min-width: 0; }
+.samaj-dir-panel li b { display: block; font-size: 15px; font-weight: 700; }
+.samaj-dir-panel li small { display: block; color: var(--ink-2); font-size: 13.5px; line-height: 1.45; }
+.samaj-dir-empty {
+  display: flex; align-items: center; gap: 8px;
+  margin: 4px 0 2px;
+  color: var(--ink-3); font-size: 14px;
+}
+.samaj-dir-panel li > div { flex: 1; }
+.samaj-dir-remove {
+  flex-shrink: 0;
+  display: grid; place-items: center;
+  width: 40px; height: 40px;
+  border-radius: var(--r-full);
+  color: var(--ink-3);
+}
+.samaj-dir-remove:hover { background: var(--surface-2); color: var(--bad); }
+.samaj-dir-remove:disabled { opacity: 0.5; }
+.samaj-dir-add {
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  width: 100%; min-height: 46px; margin-top: 12px;
+  border: 1.5px dashed var(--line-strong);
+  border-radius: 14px;
+  color: var(--tone); font-size: 14.5px; font-weight: 800;
+}
+.samaj-dir-add:hover { background: var(--tone-tint); }
+.samaj-dir-form { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+.samaj-dir-form-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.samaj-dir-form-head b { font-size: 15px; font-weight: 800; }
+.samaj-dir-form .auth-input { height: 50px; }
+.samaj-dir-form .auth-field + .auth-field { margin-top: 12px; }
+.samaj-dir-form .auth-error { margin-top: 10px; }
+.samaj-dir-form .cta { margin-top: 14px; min-height: 50px; font-size: 16px; }
+.samaj-dir-remove:focus-visible, .samaj-dir-add:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
 .member-alert {
   display: flex; align-items: center; gap: 10px;
   margin-top: 14px; padding: 14px;
@@ -3375,7 +3421,6 @@ button.member-alert:disabled { opacity: 0.6; }
   :root { --pad: 14px; --topbar-h: 48px; --tabbar-h: 54px; }
 
   .screen-pad { padding-bottom: 12px; }
-  .trust-credit { padding: 10px 0 12px; font-size: 11px; }
   .step-progress { margin-bottom: 3px; }
   .primary { min-height: 46px; font-size: 14.5px; }
   .secondary { min-height: 44px; }
@@ -3942,10 +3987,6 @@ body:has(.capture-dialog[open]) { overflow: hidden; }
 .support-faq details[open] .support-faq-chevron { rotate: 180deg; }
 .support-faq details p { padding: 0 16px 16px 60px; color: var(--ink-2); font-size: 15px; line-height: 1.6; text-wrap: pretty; }
 
-.support-trust dd { max-width: 60%; }
-.support-address { align-items: flex-start; }
-.support-address dd { white-space: pre-line; font-weight: 600; font-size: 14.5px; line-height: 1.5; }
-
 /* --- Donate (app/donate/page.tsx) -------------------------------------------
    Gold, the trust's colour on the credit line: a warm hero, the bank's QR in
    a gradient frame, and the account with a copy button on each number. */
@@ -4037,15 +4078,13 @@ body:has(.capture-dialog[open]) { overflow: hidden; }
 }
 .copy-text.done { background: var(--ok-tint); color: var(--ok); }
 .copy-text:focus-visible, .donate-ask:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
-/* The credit line's way to the donate screen. */
-.trust-credit a { display: inline-flex; align-items: center; gap: 4px; margin-top: 4px; color: var(--gold); font-weight: 800; }
 
 @media (prefers-reduced-motion: no-preference) {
   .art-dial-phone { animation: ob-wiggle 1.2s ease-in-out 900ms infinite; }
   .support-people li { animation: ob-rise 460ms var(--ease) calc(360ms + var(--i) * 60ms) backwards; }
   .support-promises li { animation: ob-rise 460ms var(--ease) calc(300ms + var(--i) * 80ms) backwards; }
   .support-promise-icon { animation: ob-pop 420ms var(--spring) calc(420ms + var(--i) * 80ms) backwards; }
-  .support-faq, .support-trust { animation: ob-rise 460ms var(--ease) 300ms backwards; }
+  .support-faq { animation: ob-rise 460ms var(--ease) 300ms backwards; }
   .support-act, .help-pill { transition: transform 160ms ease, background-color 200ms ease; }
   .support-act:active, .help-pill:active { transform: scale(0.92); }
   .support-faq-chevron { transition: rotate 240ms var(--spring); }

@@ -10,7 +10,6 @@ import { LangToggle } from './lang-toggle';
 import { SignOutButton } from './sign-out-button';
 import { SupportBanner } from './support-mode';
 import { TabBar } from './tabbar';
-import { TrustCredit } from './trust-credit';
 
 type Props = {
   lang: Lang;
@@ -123,7 +122,6 @@ export function AppShell({
 
         <div className="screen">
           {children}
-          <TrustCredit lang={lang} />
         </div>
 
         {member && <TabBar lang={lang} pendingInterests={pendingInterests} />}

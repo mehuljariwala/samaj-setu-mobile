@@ -1326,6 +1326,35 @@ export type Database = {
           { foreignKeyName: "revision_field_issues_revision_id_fkey"; columns: ["revision_id"]; isOneToOne: false; referencedRelation: "biodata_revisions"; referencedColumns: ["id"] },
         ];
       };
+      samaj_directory_entries: {
+        Row: {
+          id: string;
+          category: string;
+          name: string;
+          role: string;
+          added_by: string | null;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          category: string;
+          name: string;
+          role: string;
+          added_by?: string | null;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          category?: string;
+          name?: string;
+          role?: string;
+          added_by?: string | null;
+          created_at?: string;
+        };
+        Relationships: [
+          { foreignKeyName: "samaj_directory_entries_added_by_fkey"; columns: ["added_by"]; isOneToOne: false; referencedRelation: "accounts"; referencedColumns: ["id"] },
+        ];
+      };
       saved_profiles: {
         Row: {
           account_id: string;
@@ -1481,6 +1510,14 @@ export type Database = {
       };
     };
     Functions: {
+      add_samaj_directory_entry: {
+        Args: {
+          p_category?: string;
+          p_name?: string;
+          p_role?: string;
+        };
+        Returns: string;
+      };
       admin_account_activity: {
         Args: {
           p_account_id?: string;
@@ -1895,6 +1932,12 @@ export type Database = {
         };
         Returns: string;
       };
+      remove_samaj_directory_entry: {
+        Args: {
+          p_id?: string;
+        };
+        Returns: undefined;
+      };
       reopen_my_registration: {
         Args: {
           p_application_id?: string;
@@ -1962,6 +2005,10 @@ export type Database = {
       run_maintenance: {
         Args: Record<PropertyKey, never>;
         Returns: Json;
+      };
+      samaj_directory: {
+        Args: Record<PropertyKey, never>;
+        Returns: { id: string | null; category: string | null; name: string | null; role: string | null; mine: boolean | null; removable: boolean | null; created_at: string | null }[];
       };
       save_biodata_draft: {
         Args: {

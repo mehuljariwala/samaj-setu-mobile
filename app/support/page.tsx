@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import {
-  ArrowLeft, BadgeIndianRupee, Camera, ChevronDown, ChevronRight, FileLock2, Hash, HeartHandshake, KeyRound, Landmark, LockKeyhole, Mail,
-  MapPin, MessageCircle, Phone, PhoneCall, ShieldCheck,
+  ArrowLeft, BadgeIndianRupee, Camera, ChevronDown, ChevronRight, FileLock2, KeyRound, LockKeyhole,
+  MessageCircle, Phone, PhoneCall, ShieldCheck,
 } from 'lucide-react';
 
 import { AppShell } from '@/components/app/shell';
@@ -16,7 +16,7 @@ import { TRUST, formatPhone } from '@/lib/org';
  *
  * The screen leads with people, not policy: the volunteers who pick up the
  * phone come first, each with a call and a WhatsApp button, then the answers
- * families ask those volunteers most, then the trust behind the service.
+ * families ask those volunteers most.
  */
 export default async function SupportPage() {
   const { context, lang, acting } = await loadPublicPage();
@@ -95,16 +95,6 @@ export default async function SupportPage() {
         'No. The core service is, and stays, free for our community. If anyone asks you for money, tell a volunteer straight away.',
       ),
     },
-  ];
-
-  // The trust is who a member writes to when the app itself cannot help, so its
-  // details belong on this screen. Rows with nothing filled in are dropped.
-  const address = t(TRUST.address.gu, TRUST.address.en);
-  const trustRows: [typeof Landmark, string, string][] = [
-    [Landmark, t('ટ્રસ્ટ', 'Trust'), t(TRUST.name.gu, TRUST.name.en)],
-    [Hash, t('રજી. નં.', 'Reg. No.'), t(TRUST.registrationNumber.gu, TRUST.registrationNumber.en)],
-    [Phone, t('ફોન', 'Phone'), TRUST.phone && `+91 ${TRUST.phone}`],
-    [Mail, t('ઈમેલ', 'Email'), TRUST.email],
   ];
 
   return (
@@ -200,29 +190,6 @@ export default async function SupportPage() {
             </details>
           ))}
         </div>
-
-        <h2 className="admin-h2">{t('સેવા પાછળનું ટ્રસ્ટ', 'The trust behind the service')}</h2>
-        <dl className="admin-facts-card support-trust">
-          {trustRows
-            .filter(([, , value]) => value)
-            .map(([Icon, label, value]) => (
-              <div key={label}>
-                <dt><Icon size={16} />{label}</dt>
-                <dd>{value}</dd>
-              </div>
-            ))}
-          {address && (
-            <div className="support-address">
-              <dt><MapPin size={16} />{t('સરનામું', 'Address')}</dt>
-              <dd>{address}</dd>
-            </div>
-          )}
-        </dl>
-        <Link className="member-alert" href="/donate">
-          <HeartHandshake size={19} />
-          <span>{t('ટ્રસ્ટને દાન આપો — UPI કે બેંક ટ્રાન્સફરથી', 'Donate to the trust, by UPI or bank transfer')}</span>
-          <ChevronRight size={18} />
-        </Link>
       </section>
     </AppShell>
   );
