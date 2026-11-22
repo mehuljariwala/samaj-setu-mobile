@@ -100,7 +100,7 @@ export function ProfileTypeRow({
       )
       : t(
         `${name} ને ${label[0]} તરીકે ખસેડવા છે? પછી બાયોડેટામાં જ્ઞાતિ, પિતાનો વ્યવસાય, ગામ, રાજ્ય અને પિતાનો મોબાઇલ પૂછાશે, અને મોસાળનો નિયમ લાગુ નહીં પડે.`,
-        `Move ${name} to Sanatan? Their biodata will then ask for caste, father’s occupation, village, state and father’s mobile, and the mosal rule no longer applies.`,
+        `Move ${name} to other Hindu castes? Their biodata will then ask for caste, father’s occupation, village, state and father’s mobile, and the mosal rule no longer applies.`,
       );
     if (!confirm(ask)) return;
 
@@ -123,7 +123,7 @@ export function ProfileTypeRow({
             <ArrowRightLeft size={13} />
             {pending
               ? t('ખસેડી રહ્યા છીએ…', 'Moving…')
-              : sanatan ? t('ખત્રી સમાજમાં ખસેડો', 'Move to Khatri samaj') : t('સનાતનમાં ખસેડો', 'Move to Sanatan')}
+              : sanatan ? t('ખત્રી સમાજમાં ખસેડો', 'Move to Khatri samaj') : t('સનાતનમાં ખસેડો', 'Move to other Hindu castes')}
           </button>
         )}
         {note && <output><small>{note}</small></output>}

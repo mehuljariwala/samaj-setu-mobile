@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useTransition } from 'react';
-import { Briefcase, Building2, CircleHelp, Plus, Scale, Stethoscope, Trash2, Users, Vote, X } from 'lucide-react';
+import { Briefcase, Building2, CircleHelp, GraduationCap, Heart, Plus, Scale, Stethoscope, Trash2, Users, Vote, X } from 'lucide-react';
 
 import { addDirectoryEntryAction, removeDirectoryEntryAction } from '@/app/actions/directory';
 import type { DirectoryEntry } from '@/lib/data/directory';
@@ -11,6 +11,7 @@ import { SAMAJ_DIRECTORY } from '@/lib/samaj-directory';
 import type { Bilingual, DirectoryCategoryId } from '@/lib/samaj-directory';
 
 const ICONS: Record<DirectoryCategoryId, typeof Briefcase> = {
+  teachers: GraduationCap,
   business: Briefcase,
   doctors: Stethoscope,
   lawyers: Scale,
@@ -19,14 +20,16 @@ const ICONS: Record<DirectoryCategoryId, typeof Briefcase> = {
 };
 
 /**
- * One tab per group of the samaj directory; the chosen tab's people show
- * underneath, with a form to add someone to that group. Families fill it in
- * themselves, and each may remove what it added.
+ * The filter at the top of home. The first tab is the marriage bureau (the
+ * rest of home, passed in as children), then one tab per group of the samaj
+ * directory; the chosen group's people show underneath, with a form to add
+ * someone to that group. Families fill it in themselves, and each may remove
+ * what it added.
  */
-export function SamajDirectory({ lang, entries }: { lang: Lang; entries: DirectoryEntry[] }) {
+export function SamajDirectory({ lang, entries, children }: { lang: Lang; entries: DirectoryEntry[]; children: React.ReactNode }) {
   const t = translator(lang);
   const say = (text: Bilingual) => t(text.gu, text.en);
-  const [selected, setSelected] = useState<DirectoryCategoryId>(SAMAJ_DIRECTORY[0].id);
+  const [selected, setSelected] = useState<DirectoryCategoryId | 'bureau'>('bureau');
   const [adding, setAdding] = useState(false);
   const [name, setName] = useState('');
   const [role, setRole] = useState('');
@@ -35,7 +38,7 @@ export function SamajDirectory({ lang, entries }: { lang: Lang; entries: Directo
   const category = SAMAJ_DIRECTORY.find((c) => c.id === selected) ?? SAMAJ_DIRECTORY[0];
   const people = entries.filter((entry) => entry.category === category.id);
 
-  const choose = (id: DirectoryCategoryId) => {
+  const choose = (id: DirectoryCategoryId | 'bureau') => {
     setSelected(id);
     setError(null);
   };
@@ -80,7 +83,19 @@ export function SamajDirectory({ lang, entries }: { lang: Lang; entries: Directo
 
   return (
     <div className="samaj-dir">
-      <div className="member-chips" role="tablist" aria-label={t('સમાજ ડિરેક્ટરી', 'Samaj directory')}>
+      <div className="member-chips" role="tablist" aria-label={t('શું જોવું છે', 'What to show')}>
+        <button
+          type="button"
+          role="tab"
+          id="samaj-dir-tab-bureau"
+          aria-selected={selected === 'bureau'}
+          aria-controls="samaj-dir-panel"
+          className={`chip${selected === 'bureau' ? ' on' : ''}`}
+          onClick={() => choose('bureau')}
+        >
+          <Heart size={16} />
+          {t('મેરેજ બ્યુરો', 'Marriage bureau')}
+        </button>
         {SAMAJ_DIRECTORY.map((c) => {
           const Icon = ICONS[c.id];
           const on = c.id === selected;
@@ -104,6 +119,9 @@ export function SamajDirectory({ lang, entries }: { lang: Lang; entries: Directo
         })}
       </div>
 
+      {selected === 'bureau' ? (
+        <div className="samaj-dir-bureau" role="tabpanel" id="samaj-dir-panel" aria-labelledby="samaj-dir-tab-bureau">{children}</div>
+      ) : (
       <div className="samaj-dir-panel" role="tabpanel" id="samaj-dir-panel" aria-labelledby={`samaj-dir-tab-${category.id}`}>
         <h3>{say(category.title)}</h3>
 
@@ -183,6 +201,7 @@ export function SamajDirectory({ lang, entries }: { lang: Lang; entries: Directo
           </button>
         )}
       </div>
+      )}
     </div>
   );
 }

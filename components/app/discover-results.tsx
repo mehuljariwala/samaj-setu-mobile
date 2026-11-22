@@ -79,7 +79,7 @@ export function DiscoverResults({
       .map((value) => ({ value, label: optionLabel('community', value) ?? value })),
     // Sons or daughters from other Hindu castes, as one more choice.
     ...(profiles.some((profile) => profile.biodata.origin === 'sanatan')
-      ? [{ value: 'sanatan', label: t('સનાતન (અન્ય હિન્દુ જ્ઞાતિ)', 'Sanatan (another Hindu caste)') }]
+      ? [{ value: 'sanatan', label: t('સનાતન (અન્ય હિન્દુ જ્ઞાતિ)', 'Other Hindu caste') }]
       : []),
   ];
 
@@ -144,7 +144,7 @@ export function DiscoverResults({
 
                   <div className="admin-facts">
                     {profile.biodata.origin === 'sanatan' && (
-                      <span className="sanatan-chip">{t('સનાતન', 'Sanatan')}</span>
+                      <span className="sanatan-chip">{t('સનાતન', 'Other Hindu caste')}</span>
                     )}
                     {profile.biodata.caste && <span>{profile.biodata.caste}</span>}
                     {profile.biodata.degree && (

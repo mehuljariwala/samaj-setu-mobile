@@ -81,7 +81,10 @@ begin
     'the same person twice in one group is refused');
   perform pg_temp.ok(pg_temp.refused(v_rajesh,
       $q$select public.add_samaj_directory_entry('astrologers', 'કોઈ', 'કંઈક')$q$) = 'invalid',
-    'only the five groups exist');
+    'only the six groups exist');
+  perform pg_temp.ok(pg_temp.refused(v_rajesh,
+      $q$select public.add_samaj_directory_entry('teachers', 'શ્રી કિરણ ખત્રી', 'ગણિત શિક્ષક, સુરત')$q$) is null,
+    'teachers are a group (20261121000100)');
   perform pg_temp.ok(pg_temp.refused(v_rajesh,
       $q$select public.add_samaj_directory_entry('lawyers', ' ', 'વકીલ, હાઈકોર્ટ')$q$) = 'invalid',
     'a name is required');

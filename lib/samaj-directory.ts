@@ -5,7 +5,7 @@
  */
 export type Bilingual = { gu: string; en: string };
 
-export const DIRECTORY_CATEGORY_IDS = ['business', 'doctors', 'lawyers', 'political', 'government'] as const;
+export const DIRECTORY_CATEGORY_IDS = ['teachers', 'business', 'doctors', 'lawyers', 'political', 'government'] as const;
 export type DirectoryCategoryId = (typeof DIRECTORY_CATEGORY_IDS)[number];
 
 export function isDirectoryCategory(value: unknown): value is DirectoryCategoryId {
@@ -24,6 +24,13 @@ export type DirectoryCategory = {
 };
 
 export const SAMAJ_DIRECTORY: DirectoryCategory[] = [
+  {
+    id: 'teachers',
+    tab: { gu: 'શિક્ષક', en: 'Teachers' },
+    title: { gu: 'ખત્રી સમાજના શિક્ષક', en: 'Teachers of the Khatri samaj' },
+    roleLabel: { gu: 'વિષય / શાળા', en: 'Subject / school' },
+    rolePlaceholder: { gu: 'દા.ત. ગણિત, સરસ્વતી વિદ્યાલય, સુરત', en: 'e.g. Maths, Saraswati Vidyalaya, Surat' },
+  },
   {
     id: 'business',
     tab: { gu: 'બિઝનેસમેન', en: 'Business' },

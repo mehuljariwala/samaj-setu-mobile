@@ -256,7 +256,7 @@ export const steps: Step[] = [
     fields: [
       choice('origin', 'પ્રોફાઇલ પ્રકાર', 'Profile type', [
         ['samaj', 'ખત્રી સમાજ', 'Khatri samaj'],
-        ['sanatan', 'સનાતન (અન્ય હિન્દુ જ્ઞાતિ)', 'Sanatan (another Hindu caste)'],
+        ['sanatan', 'સનાતન (અન્ય હિન્દુ જ્ઞાતિ)', 'Other Hindu caste'],
       ]),
     ],
   },
@@ -270,7 +270,7 @@ export const isSanatan = (data: Values) => data.origin === 'sanatan';
 
 /** What a Sanatan profile is called, [gu, en]: a son or a daughter from another Hindu caste. */
 export function sanatanLabel(gender: string | null | undefined): [string, string] {
-  return gender === 'male' ? ['સનાતન દીકરો', 'Sanatan son'] : ['સનાતન દીકરી', 'Sanatan daughter'];
+  return gender === 'male' ? ['સનાતન દીકરો', 'Boy from another Hindu caste'] : ['સનાતન દીકરી', 'Girl from another Hindu caste'];
 }
 
 /** Fields only a Khatri samaj biodata asks, and only a Sanatan one. */

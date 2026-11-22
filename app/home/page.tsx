@@ -53,12 +53,9 @@ export default async function HomePage() {
     { href: '/family', tone: 'green', icon: <Users size={20} />, title: t('પરિવાર', 'Family'), note: t('ગોપનીયતા અને વિરામ', 'Privacy & pause') },
   ];
 
-  return (
-    <AppShell lang={lang} context={context} acting={acting} member>
-      {noAddress && (
-        <AddressPopup lang={lang} candidateId={noAddress.id} name={noAddress.full_name} self={noAddress.is_self} />
-      )}
-      <section className={`member-screen tone-${step?.tone ?? 'rose'}`}>
+  // The marriage bureau: home as it was. The filter on top shows it first.
+  const bureau = (
+      <>
         <div className="member-hero">
           <div className="admin-hero-copy">
             <span className="admin-hello">
@@ -117,13 +114,6 @@ export default async function HomePage() {
           ))}
         </div>
 
-        {directory && (
-          <>
-            <h2 className="admin-h2">{t('સમાજ ડિરેક્ટરી', 'Samaj directory')}</h2>
-            <SamajDirectory lang={lang} entries={directory} />
-          </>
-        )}
-
         <Link className="member-alert" href="/donate">
           <HeartHandshake size={19} />
           <span>{t('સમાજ સેતુ ચલાવતા ટ્રસ્ટને સહયોગ આપો', 'Support the trust that runs Samaj Setu')}</span>
@@ -144,6 +134,16 @@ export default async function HomePage() {
             'You approve photo access. Both families agree before contacts are shared.',
           )}
         </p>
+      </>
+  );
+
+  return (
+    <AppShell lang={lang} context={context} acting={acting} member>
+      {noAddress && (
+        <AddressPopup lang={lang} candidateId={noAddress.id} name={noAddress.full_name} self={noAddress.is_self} />
+      )}
+      <section className={`member-screen tone-${step?.tone ?? 'rose'}`}>
+        {directory ? <SamajDirectory lang={lang} entries={directory}>{bureau}</SamajDirectory> : bureau}
       </section>
     </AppShell>
   );

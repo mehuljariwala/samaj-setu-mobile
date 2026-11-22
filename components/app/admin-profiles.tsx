@@ -243,7 +243,7 @@ export function AdminProfiles({ lang, rows }: { lang: Lang; rows: ProfileRow[] }
         {([
           ['boys', t('છોકરાઓ', 'Boys')],
           ['girls', t('છોકરીઓ', 'Girls')],
-          ['sanatan', t('અન્ય હિન્દુ જ્ઞાતિની છોકરીઓ', 'Sanatan sons and daughters')],
+          ['sanatan', t('અન્ય હિન્દુ જ્ઞાતિની છોકરીઓ', 'Girls from other Hindu castes')],
         ] as const).map(([key, label]) => (
           <FilterLink
             key={key}

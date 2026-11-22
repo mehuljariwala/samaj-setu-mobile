@@ -2151,6 +2151,8 @@ body:has(.rules-sheet[open]) { overflow: hidden; }
 .member-chips-rule { flex-shrink: 0; width: 1px; height: 22px; background: var(--line-strong); }
 
 /* The samaj directory on home: the tabs are member chips, the list a card. */
+/* The filter wraps all of home, so it lays out like .member-screen itself. */
+.samaj-dir, .samaj-dir-bureau { flex: 1 0 auto; display: flex; flex-direction: column; }
 .samaj-dir .member-chips { margin-top: 0; }
 .samaj-dir .member-chips .chip { cursor: pointer; }
 .samaj-dir-panel {
