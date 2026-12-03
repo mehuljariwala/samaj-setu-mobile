@@ -2281,6 +2281,67 @@ button.member-alert:disabled { opacity: 0.6; }
   border-top: 1px solid var(--line);
 }
 
+/* An engagement fixed through Samaj Setu, once per device, with confetti
+   (components/app/engagement-popup.tsx). The dialog fills the screen so the
+   confetti falls over everything; the card sits in its middle. */
+.engagement-popup {
+  position: fixed; inset: 0;
+  width: 100%; height: 100%; max-width: none; max-height: none;
+  margin: 0; padding: var(--pad);
+  border: 0; background: transparent;
+  overflow: hidden;
+}
+.engagement-popup[open] { display: grid; place-items: center; }
+.engagement-popup::backdrop { background: rgb(22 25 42 / 60%); }
+.engagement-popup:focus { outline: none; }
+.confetti { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 2; }
+/* Hidden unless it moves, so reduced motion simply shows no confetti. */
+.confetti i { position: absolute; top: -16px; opacity: 0; }
+.engagement-card {
+  position: relative; z-index: 1;
+  width: min(100%, 380px); max-height: 100%; overflow-y: auto;
+  border-radius: 28px;
+  background: var(--surface); color: var(--ink);
+  text-align: center;
+  box-shadow: 0 24px 60px -16px rgb(22 25 42 / 45%);
+}
+.engagement-top {
+  padding: 28px var(--pad) 14px;
+  background: linear-gradient(160deg, var(--brand-tint), var(--gold-tint));
+}
+.engagement-badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 68px; height: 68px;
+  border-radius: var(--r-full);
+  background: var(--brand); color: #fff;
+  box-shadow: 0 12px 24px -10px color-mix(in srgb, var(--brand) 70%, transparent);
+}
+.engagement-kicker { margin-top: 12px; color: var(--brand); font-size: 14px; font-weight: 800; }
+.engagement-top h2 { margin-top: 2px; font-size: 26px; font-weight: 800; letter-spacing: -0.4px; }
+.engagement-people { display: grid; gap: 10px; padding: 16px var(--pad) 4px; }
+.engagement-person {
+  display: grid; gap: 2px;
+  padding: 12px;
+  border: 1px solid var(--line); border-radius: 18px;
+  background: var(--surface-2);
+}
+.engagement-person small { color: var(--ink-2); font-size: 12.5px; }
+.engagement-person small + span, .engagement-person b + small { margin-top: 4px; }
+.engagement-person b { color: var(--brand); font-size: 20px; font-weight: 800; }
+.engagement-person span { font-size: 16px; font-weight: 700; }
+.engagement-text { padding: 12px var(--pad) 0; font-size: 15.5px; line-height: 1.6; }
+.engagement-sign { padding: 6px var(--pad) 0; color: var(--gold); font-weight: 800; }
+.engagement-foot { padding: 16px var(--pad) var(--pad); }
+@media (prefers-reduced-motion: no-preference) {
+  .confetti i { animation: confetti-fall var(--dur) linear var(--delay) 3 both; }
+  .engagement-card { animation: engagement-pop 520ms cubic-bezier(.34, 1.56, .64, 1) both; }
+}
+@keyframes confetti-fall {
+  from { opacity: 1; transform: translate3d(0, 0, 0) rotate(0deg); }
+  to { opacity: 1; transform: translate3d(var(--drift), 110vh, 0) rotate(var(--spin)); }
+}
+@keyframes engagement-pop { from { opacity: 0; transform: scale(.8); } }
+
 /* Support mode: a superadmin acting for a family. Above the top bar, in a
    colour no member screen uses, so it cannot be mistaken for the family's own
    session. */
