@@ -23,7 +23,7 @@ export default async function SupportPage() {
   const t = translator(lang);
   const member = context.access_state === 'approved';
 
-  // A little colour per volunteer, so a list of seven names is easy to scan.
+  // A little colour per volunteer, so a list of names is easy to scan.
   const tones = ['rose', 'gold', 'green', 'blue', 'violet'];
 
   const promises = [
@@ -129,7 +129,7 @@ export default async function SupportPage() {
             so each is a row you can call from — the number is the whole point
             of the section, and on a phone reading it out to dial is absurd. */}
         <div className="admin-h2 with-count">
-          <h2>{t('કોને ફોન કરવો', 'Who to call')}</h2>
+          <h2>{t('સંપર્ક તથા સહયોગી સભ્યો', 'Contacts and supporting members')}</h2>
           <span className="ok">{TRUST.helpline.length}</span>
         </div>
         <ul className="support-people">
@@ -140,6 +140,7 @@ export default async function SupportPage() {
                 <span className="support-avatar" aria-hidden="true">{name.charAt(0)}</span>
                 <span className="support-who">
                   <b>{name}</b>
+                  {person.role && <small>{t(person.role.gu, person.role.en)}</small>}
                   <small>{formatPhone(person.phone)}</small>
                 </span>
                 <a
