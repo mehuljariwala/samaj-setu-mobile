@@ -33,7 +33,7 @@ declare
   v_girl  uuid;
 begin
   perform pg_temp.as_user(v_meena);
-  v_start := public.start_registration('son', 'Kunal Sanatandikro', date '1996-02-02', 'male', 'Mahesh Joshi', null, 'Bhavnagar', 'Bhavnagar');
+  v_start := public.start_registration('son', 'Kunal Sanatandikro', (current_date - interval '25 years')::date, 'male', 'Mahesh Joshi', null, 'Bhavnagar', 'Bhavnagar');
   v_son := (v_start ->> 'candidate_id')::uuid;
   perform public.set_sanatan(v_son, true);
   perform pg_temp.ok((select is_sanatan and gender = 'male' from public.candidates where id = v_son),

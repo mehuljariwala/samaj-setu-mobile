@@ -8,8 +8,7 @@ import { AddressPopup } from '@/components/app/address-popup';
 import { AppShell } from '@/components/app/shell';
 import { SamajDirectory } from '@/components/app/samaj-directory';
 import { firstAddressGap } from '@/lib/data/biodata';
-import { listDirectory } from '@/lib/data/directory';
-import type { DirectoryEntry } from '@/lib/data/directory';
+import { directoryCounts } from '@/lib/data/directory';
 import { loadMemberPage } from '@/lib/data/guards';
 import { translator } from '@/lib/i18n';
 import type { CandidateSummary } from '@/lib/data/session';
@@ -32,7 +31,7 @@ export default async function HomePage() {
   // The same child the banner names; the two share one check per request.
   const noAddress = await firstAddressGap(context);
   // The directory is extra: if it cannot be read, home still opens without it.
-  const directory = await listDirectory().catch((error: unknown): DirectoryEntry[] | null => {
+  const directory = await directoryCounts().catch((error: unknown) => {
     console.error('samaj directory unavailable', error);
     return null;
   });
@@ -143,7 +142,7 @@ export default async function HomePage() {
         <AddressPopup lang={lang} candidateId={noAddress.id} name={noAddress.full_name} self={noAddress.is_self} />
       )}
       <section className={`member-screen tone-${step?.tone ?? 'rose'}`}>
-        {directory ? <SamajDirectory lang={lang} entries={directory}>{bureau}</SamajDirectory> : bureau}
+        {directory ? <SamajDirectory lang={lang} counts={directory}>{bureau}</SamajDirectory> : bureau}
       </section>
     </AppShell>
   );

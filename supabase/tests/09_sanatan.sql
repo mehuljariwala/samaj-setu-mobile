@@ -55,7 +55,7 @@ begin
   -- A son can be ticked too (20261021000200); this one is a samaj boy, so the
   -- box goes back off.
   perform pg_temp.as_user(v_rajesh);
-  v_start := public.start_registration('son', 'Varun Notsanatan', date '1994-06-06', 'male', 'Father', null, 'Surat', 'Surat');
+  v_start := public.start_registration('son', 'Varun Notsanatan', (current_date - interval '26 years')::date, 'male', 'Father', null, 'Surat', 'Surat');
   v_boy := (v_start ->> 'candidate_id')::uuid;
   perform pg_temp.ok(
     not pg_temp.fails(v_rajesh, format('select public.set_sanatan(%L, true)', v_boy), '%'),
@@ -66,7 +66,7 @@ begin
 
   -- A daughter from outside the samaj.
   perform pg_temp.as_user(v_meena);
-  v_start := public.start_registration('daughter', 'Pooja Sanatandikri', date '2001-07-07', 'female', 'Mahesh Joshi', null, 'Bhavnagar', 'Bhavnagar');
+  v_start := public.start_registration('daughter', 'Pooja Sanatandikri', (current_date - interval '24 years')::date, 'female', 'Mahesh Joshi', null, 'Bhavnagar', 'Bhavnagar');
   v_girl := (v_start ->> 'candidate_id')::uuid;
   v_app := (v_start ->> 'application_id')::uuid;
   perform pg_temp.ok(

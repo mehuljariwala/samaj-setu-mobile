@@ -126,7 +126,7 @@ begin
     'what the superadmin does lands on her timeline, with the superadmin as actor');
 
   -- --------------------------------------------- registers for her ---
-  c_new := (public.start_registration('brother', 'Support Test Brother', date '1995-01-01', 'male')
+  c_new := (public.start_registration('brother', 'Support Test Brother', (current_date - interval '23 years')::date, 'male')
             ->> 'candidate_id')::uuid;
   perform pg_temp.ok(exists (
       select 1 from public.candidate_memberships

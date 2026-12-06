@@ -1334,6 +1334,10 @@ export type Database = {
           role: string;
           added_by: string | null;
           created_at: string;
+          phone: string | null;
+          address: string | null;
+          approved_at: string | null;
+          approved_by: string | null;
         };
         Insert: {
           id?: string;
@@ -1342,6 +1346,10 @@ export type Database = {
           role: string;
           added_by?: string | null;
           created_at?: string;
+          phone?: string | null;
+          address?: string | null;
+          approved_at?: string | null;
+          approved_by?: string | null;
         };
         Update: {
           id?: string;
@@ -1350,9 +1358,14 @@ export type Database = {
           role?: string;
           added_by?: string | null;
           created_at?: string;
+          phone?: string | null;
+          address?: string | null;
+          approved_at?: string | null;
+          approved_by?: string | null;
         };
         Relationships: [
           { foreignKeyName: "samaj_directory_entries_added_by_fkey"; columns: ["added_by"]; isOneToOne: false; referencedRelation: "accounts"; referencedColumns: ["id"] },
+          { foreignKeyName: "samaj_directory_entries_approved_by_fkey"; columns: ["approved_by"]; isOneToOne: false; referencedRelation: "accounts"; referencedColumns: ["id"] },
         ];
       };
       saved_profiles: {
@@ -1515,8 +1528,10 @@ export type Database = {
           p_category?: string;
           p_name?: string;
           p_role?: string;
+          p_phone?: string;
+          p_address?: string;
         };
-        Returns: string;
+        Returns: boolean;
       };
       admin_account_activity: {
         Args: {
@@ -1531,6 +1546,12 @@ export type Database = {
           p_account_id?: string;
         };
         Returns: Json;
+      };
+      admin_approve_samaj_directory_entry: {
+        Args: {
+          p_id?: string;
+        };
+        Returns: undefined;
       };
       admin_biodata_detail: {
         Args: {
@@ -1684,6 +1705,10 @@ export type Database = {
           p_note?: string;
         };
         Returns: undefined;
+      };
+      admin_samaj_directory_waiting: {
+        Args: Record<PropertyKey, never>;
+        Returns: { id: string | null; category: string | null; name: string | null; role: string | null; phone: string | null; address: string | null; from_family: boolean | null; created_at: string | null }[];
       };
       admin_set_account_status: {
         Args: {
@@ -2007,8 +2032,14 @@ export type Database = {
         Returns: Json;
       };
       samaj_directory: {
+        Args: {
+          p_category?: string;
+        };
+        Returns: { id: string | null; name: string | null; role: string | null; phone: string | null; address: string | null; removable: boolean | null }[];
+      };
+      samaj_directory_counts: {
         Args: Record<PropertyKey, never>;
-        Returns: { id: string | null; category: string | null; name: string | null; role: string | null; mine: boolean | null; removable: boolean | null; created_at: string | null }[];
+        Returns: { category: string | null; people: number | null }[];
       };
       save_biodata_draft: {
         Args: {

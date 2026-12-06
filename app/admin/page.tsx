@@ -1,11 +1,12 @@
 import Link from 'next/link';
-import { ChevronRight, CopyCheck, RotateCcw, Search, Shield, Users } from 'lucide-react';
+import { BookUser, ChevronRight, CopyCheck, RotateCcw, Search, Shield, Users } from 'lucide-react';
 
 import { AppShell } from '@/components/app/shell';
 import { FreePlanUsageCard } from '@/components/app/free-plan-usage';
 import { AdminCaughtUpArt } from '@/components/onboarding/art';
 import { loadAdminPage } from '@/lib/data/guards';
 import { getFamilyCounts, getFamilyQueue, getFreePlanUsage, type FamilyFilter } from '@/lib/data/admin';
+import { listWaitingDirectory } from '@/lib/data/directory';
 import { familyTag, identityStage, rowHref } from '@/lib/family-stages';
 import { translator } from '@/lib/i18n';
 import { PHOTO_BYTES_PER_DAY } from '@/lib/photo-link';
@@ -42,10 +43,12 @@ export default async function AdminPage({
   const page = Math.min(10, Math.max(1, Number(params.page) || 1));
   const limit = PAGE * page;
 
-  const [counts, rows, usage] = await Promise.all([
+  const [counts, rows, usage, directoryWaiting] = await Promise.all([
     getFamilyCounts(),
     getFamilyQueue({ filter, query, limit }),
     getFreePlanUsage(),
+    // Admins only; a moderator simply does not get the row.
+    listWaitingDirectory().then((list) => list.length, () => null),
   ]);
 
   const hrefFor = (key: FamilyFilter, nextPage = 1) => {
@@ -77,6 +80,22 @@ export default async function AdminPage({
           </span>
           <ChevronRight size={19} />
         </Link>
+
+        {directoryWaiting !== null && (
+          <Link className="admin-link-row" href="/admin/directory">
+            <span className="admin-account-icon"><BookUser size={18} /></span>
+            <span>
+              <b>{t('સમાજ ડિરેક્ટરી', 'Samaj directory')}</b>
+              <small>
+                {directoryWaiting
+                  ? t(`${directoryWaiting} નામ મંજૂરી માટે બાકી`, `${directoryWaiting} name(s) waiting for approval`)
+                  : t('મંજૂરી માટે કોઈ નામ બાકી નથી', 'No names waiting for approval')}
+              </small>
+            </span>
+            {directoryWaiting > 0 && <i className="admin-link-count">{directoryWaiting}</i>}
+            <ChevronRight size={19} />
+          </Link>
+        )}
 
         {usage && <FreePlanUsageCard lang={lang} usage={usage} photoAllowance={PHOTO_BYTES_PER_DAY} />}
 

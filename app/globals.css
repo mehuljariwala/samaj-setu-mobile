@@ -2150,42 +2150,61 @@ body:has(.rules-sheet[open]) { overflow: hidden; }
 .member-chips .chip.on i, .member-chips .chip[aria-pressed=true] i { background: rgb(255 255 255 / 25%); color: #fff; }
 .member-chips-rule { flex-shrink: 0; width: 1px; height: 22px; background: var(--line-strong); }
 
-/* The samaj directory on home: the tabs are member chips, the list a card. */
+/* The samaj directory (20261206000200): a tile per kind of work, the people of
+   one kind as call-able rows, and a form anyone can send. On home it sits
+   beside the marriage bureau under two member chips; on the opening screen it
+   follows the slides. */
 /* The filter wraps all of home, so it lays out like .member-screen itself. */
 .samaj-dir, .samaj-dir-bureau { flex: 1 0 auto; display: flex; flex-direction: column; }
 .samaj-dir .member-chips { margin-top: 0; }
 .samaj-dir .member-chips .chip { cursor: pointer; }
-.samaj-dir-panel {
-  margin-top: 10px; padding: 14px 16px;
+.samaj-public-screen {
+  padding: 22px var(--pad) 28px;
+  border-top: 1px solid var(--line);
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--gold-tint) 60%, var(--bg)), var(--bg) 40%);
+}
+.samaj-public { --tone: var(--brand); --tone-tint: var(--brand-tint); scroll-margin-top: 12px; }
+.samaj-dir .samaj-public { margin-top: 12px; }
+.samaj-grid-head h2, .samaj-list-head h2 { margin: 0; font-size: 22px; font-weight: 800; line-height: 1.3; }
+.samaj-grid-head p { margin: 6px 0 0; color: var(--ink-2); font-size: 15px; line-height: 1.5; }
+.samaj-list-head { display: flex; align-items: center; gap: 12px; }
+.samaj-grid {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px;
+  margin: 16px 0 0; padding: 0; list-style: none;
+}
+.samaj-grid button {
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  width: 100%; height: 100%; padding: 16px 10px 14px;
   border: 1px solid var(--line);
-  border-radius: 20px;
+  border-radius: 22px;
   background: var(--surface);
+  text-align: center; cursor: pointer;
 }
-.samaj-dir-panel h3 { margin: 0 0 6px; font-size: 15.5px; font-weight: 800; line-height: 1.4; }
-.samaj-dir-panel ul { margin: 0; padding: 0; list-style: none; }
-.samaj-dir-panel li {
-  display: flex; align-items: center; gap: 12px;
-  padding: 10px 0;
-  border-bottom: 1px solid var(--line);
-}
-.samaj-dir-panel li:last-child { border-bottom: 0; padding-bottom: 2px; }
-.samaj-dir-panel li > span {
-  flex-shrink: 0;
+.samaj-grid button:hover { border-color: var(--line-strong); }
+.samaj-grid button:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.samaj-grid-icon {
   display: grid; place-items: center;
-  width: 38px; height: 38px;
-  border-radius: var(--r-full);
-  background: var(--tone-tint); color: var(--tone);
-  font-size: 16px; font-weight: 800;
+  width: 52px; height: 52px;
+  border-radius: 16px;
+  background: var(--brand-tint); color: var(--brand);
 }
-.samaj-dir-panel li > div { min-width: 0; }
-.samaj-dir-panel li b { display: block; font-size: 15px; font-weight: 700; }
-.samaj-dir-panel li small { display: block; color: var(--ink-2); font-size: 13.5px; line-height: 1.45; }
+.samaj-grid b { font-size: 15.5px; font-weight: 800; line-height: 1.35; }
+.samaj-grid small { margin-top: auto; color: var(--ink-3); font-size: 13.5px; }
+.samaj-people { margin: 14px 0 0; padding: 0; }
+.samaj-people .support-who small + small { margin-top: 0; }
+.samaj-sent {
+  display: flex; align-items: flex-start; gap: 8px;
+  margin: 14px 0 0; padding: 12px 14px;
+  border-radius: 16px;
+  background: var(--ok-tint); color: var(--ok);
+  font-size: 14.5px; font-weight: 700; line-height: 1.45;
+}
+.samaj-sent > svg { flex-shrink: 0; margin-top: 1px; }
 .samaj-dir-empty {
   display: flex; align-items: center; gap: 8px;
-  margin: 4px 0 2px;
+  margin: 16px 0 2px;
   color: var(--ink-3); font-size: 14px;
 }
-.samaj-dir-panel li > div { flex: 1; }
 .samaj-dir-remove {
   flex-shrink: 0;
   display: grid; place-items: center;
@@ -2197,20 +2216,67 @@ body:has(.rules-sheet[open]) { overflow: hidden; }
 .samaj-dir-remove:disabled { opacity: 0.5; }
 .samaj-dir-add {
   display: flex; align-items: center; justify-content: center; gap: 6px;
-  width: 100%; min-height: 46px; margin-top: 12px;
+  width: 100%; min-height: 50px; margin-top: 14px;
   border: 1.5px dashed var(--line-strong);
   border-radius: 14px;
-  color: var(--tone); font-size: 14.5px; font-weight: 800;
+  color: var(--tone); font-size: 15px; font-weight: 800;
 }
 .samaj-dir-add:hover { background: var(--tone-tint); }
-.samaj-dir-form { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
-.samaj-dir-form-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
-.samaj-dir-form-head b { font-size: 15px; font-weight: 800; }
-.samaj-dir-form .auth-input { height: 50px; }
+.samaj-dir-form {
+  margin-top: 14px; padding: 14px 16px 16px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--surface);
+}
+.samaj-dir-form-head { display: flex; align-items: center; justify-content: space-between; }
+.samaj-dir-form-head b { font-size: 16px; font-weight: 800; }
+.samaj-dir-note { margin: 2px 0 12px; color: var(--ink-3); font-size: 13.5px; line-height: 1.45; }
+.samaj-dir-form .auth-input, .samaj-dir-form .auth-phone { height: 50px; }
 .samaj-dir-form .auth-field + .auth-field { margin-top: 12px; }
 .samaj-dir-form .auth-error { margin-top: 10px; }
 .samaj-dir-form .cta { margin-top: 14px; min-height: 50px; font-size: 16px; }
+.samaj-dir-form .muted { color: var(--ink-3); font-weight: 500; }
+/* Off screen rather than display:none, which some bots skip. */
+.samaj-dir-trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 .samaj-dir-remove:focus-visible, .samaj-dir-add:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+/* The opening screen's way down to the directory. */
+.intro-directory {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 50px; margin-top: 10px; padding: 0 16px;
+  border: 1.5px solid color-mix(in srgb, var(--gold) 45%, transparent);
+  border-radius: 16px;
+  background: var(--gold-tint); color: var(--ink-2);
+  font-size: 15px; text-align: center;
+}
+.intro-directory b { color: var(--ink); font-weight: 800; }
+.intro-directory > svg { flex-shrink: 0; color: var(--gold); }
+.intro-directory:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+/* Admin: names waiting for the directory. */
+.admin-link-count {
+  display: grid; place-items: center;
+  min-width: 26px; height: 26px; padding: 0 7px;
+  border-radius: var(--r-full);
+  background: var(--brand); color: #fff;
+  font-size: 13px; font-style: normal; font-weight: 800;
+}
+.directory-review { display: grid; gap: 10px; margin: 10px 0 0; padding: 0; list-style: none; }
+.directory-review li {
+  display: flex; flex-direction: column; gap: 2px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--surface);
+}
+.directory-review li.approved, .directory-review li.deleted { opacity: 0.6; }
+.directory-review-kind { color: var(--ink-3); font-size: 13px; }
+.directory-review b { font-size: 16.5px; font-weight: 800; }
+.directory-review span { color: var(--ink-2); font-size: 14.5px; line-height: 1.45; }
+.directory-review a { display: inline-flex; align-items: center; gap: 6px; margin-top: 2px; color: var(--brand); font-weight: 700; }
+.directory-review-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+.directory-review-actions .cta, .directory-review-actions .secondary { min-height: 46px; font-size: 15px; }
+.directory-review-done { display: flex; align-items: center; gap: 6px; margin: 10px 0 0; color: var(--ink-2); font-weight: 700; }
 
 .member-alert {
   display: flex; align-items: center; gap: 10px;

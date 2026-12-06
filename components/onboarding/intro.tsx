@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
-import { ArrowRight, LogIn } from 'lucide-react';
+import { ArrowDown, ArrowRight, LogIn } from 'lucide-react';
 
 import type { Lang } from '@/lib/i18n';
 import { translator } from '@/lib/i18n';
@@ -24,7 +24,7 @@ import { Slogan } from './slogan';
  * Where motion is switched off (`prefers-reduced-motion`) there is no fill,
  * no end event, and the slides wait to be swiped, tapped or arrowed through.
  */
-export function Intro({ lang }: { lang: Lang }) {
+export function Intro({ lang, directory = false }: { lang: Lang; directory?: boolean }) {
   const t = translator(lang);
   const [index, setIndex] = useState(0);
   const [direction, setDirection] = useState<'next' | 'back'>('next');
@@ -143,6 +143,16 @@ export function Intro({ lang }: { lang: Lang }) {
           {t('નોંધણી શરૂ કરો', 'Start registration')}
           <ArrowRight size={20} />
         </Link>
+
+        {/* The samaj directory sits under the slides, open to everyone. */}
+        {directory && (
+          <a className="intro-directory" href="#samaj-directory">
+            <span>
+              {t('ડૉક્ટર, વકીલ, શિક્ષક…', 'Doctors, lawyers, teachers…')} <b>{t('સમાજ ડિરેક્ટરી જુઓ', 'See the samaj directory')}</b>
+            </span>
+            <ArrowDown size={18} />
+          </a>
+        )}
 
         <Link className="intro-login" href="/sign-in">
           <LogIn size={18} />

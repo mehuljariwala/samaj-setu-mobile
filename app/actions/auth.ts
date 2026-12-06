@@ -10,6 +10,7 @@ import { getMyContext, signOut as signOutOfSession } from '@/lib/data/session';
 import { recordActivity, track, trackFailedSignIn } from '@/lib/data/activity';
 import { endSupport } from '@/lib/data/users';
 import { RULES_VERSION } from '@/lib/rules';
+import { joinAgeOk } from '@/lib/candidate-details';
 
 /**
  * Phone and password, with no OTP.
@@ -37,6 +38,12 @@ export async function signUpAction(
 
     if (!isValidLocalPhone(phone)) {
       throw new AppError('invalid', 'Enter a ten-digit mobile number.', ['phone']);
+    }
+    // The samaj's age rule, before any password exists (2026-12-06). The
+    // database refuses the registration itself too (app.join_age_ok); this
+    // only stops an account being made for someone who cannot register.
+    if (!joinAgeOk(field(formData, 'dateOfBirth'))) {
+      throw new AppError('invalid', 'Only boys and girls aged 18 to 32 can be registered.', ['dateOfBirth']);
     }
     if (password.length < MIN_PASSWORD) {
       throw new AppError('invalid', `Use at least ${MIN_PASSWORD} characters.`, ['password']);

@@ -76,7 +76,7 @@ declare
   v_rev    public.biodata_revisions;
 begin
   -- ------------------------------------------------------- send, fix, approve
-  v_app := pg_temp.registered(v_rajesh, 'Zubin Onceapproved', date '1990-02-02');
+  v_app := pg_temp.registered(v_rajesh, 'Zubin Onceapproved', (current_date - interval '30 years')::date);
 
   perform pg_temp.ok(
     pg_temp.fails(v_rajesh, format('select public.submit_registration(%L)', v_app.id), 'incomplete: biodata%'),
@@ -158,7 +158,7 @@ begin
     'another approved member gets one photo for the card');
 
   -- ------------------------------------------------------ a photo to send
-  v_app := pg_temp.registered(v_rajesh, 'Wasim Nophoto', date '1993-05-05');
+  v_app := pg_temp.registered(v_rajesh, 'Wasim Nophoto', (current_date - interval '29 years')::date);
   update public.candidate_media set deleted_at = now() where candidate_id = v_app.candidate_id;
   perform pg_temp.as_user(v_rajesh);
   perform public.save_biodata_draft(v_app.candidate_id, pg_temp.full_bio());
@@ -167,7 +167,7 @@ begin
     'a registration cannot be sent without a profile photo');
 
   -- ------------------------------------------------- rejected, then reopened
-  v_app := pg_temp.registered(v_rajesh, 'Yash Rejectedonce', date '1991-03-03');
+  v_app := pg_temp.registered(v_rajesh, 'Yash Rejectedonce', (current_date - interval '28 years')::date);
   perform public.save_biodata_draft(v_app.candidate_id, pg_temp.full_bio());
   perform public.submit_registration(v_app.id);
   perform pg_temp.as_user(v_admin);
@@ -189,7 +189,7 @@ begin
     'and both go back to the admin together, as one revision');
 
   -- ------------------------------------------------------- taken back to edit
-  v_app := pg_temp.registered(v_rajesh, 'Xavier Tookitback', date '1992-04-04');
+  v_app := pg_temp.registered(v_rajesh, 'Xavier Tookitback', (current_date - interval '27 years')::date);
   perform public.save_biodata_draft(v_app.candidate_id, pg_temp.full_bio());
   perform public.submit_registration(v_app.id);
   perform public.edit_my_registration(v_app.id);

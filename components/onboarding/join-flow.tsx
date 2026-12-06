@@ -28,7 +28,7 @@ import { formatPhone } from '@/lib/org';
 import { JOIN_STEPS } from '@/lib/join-steps';
 import { isValidLocalPhone } from '@/lib/phone';
 import { RULES_VERSION } from '@/lib/rules';
-import { CITIES, LATEST_BIRTH_DATE } from '@/lib/candidate-details';
+import { CITIES, EARLIEST_BIRTH_DATE, JOIN_AGE, LATEST_BIRTH_DATE, joinAgeOk } from '@/lib/candidate-details';
 import { sanatanLabel } from '@/components/biodata/model';
 
 const MIN_PASSWORD = 8;
@@ -170,9 +170,9 @@ export function JoinFlow({
   const fatherRef = useRef<HTMLInputElement>(null);
   const rulesRef = useRef<HTMLDialogElement>(null);
 
-  // The account screen opens with the keyboard already up for the number.
+  // The account screen opens with the keyboard already up for its first box, the name.
   useEffect(() => {
-    if (step === 0 && !hasAccount) phoneRef.current?.focus({ preventScroll: true });
+    if (step === 0 && !hasAccount) nameRef.current?.focus({ preventScroll: true });
   }, [step, hasAccount]);
 
   // The phone's back and forward buttons: the address changed, so follow it.
@@ -215,7 +215,10 @@ export function JoinFlow({
     {
       Icon: Smartphone,
       title: t('તમારું ખાતું બનાવો', 'Create your account'),
-      lead: t('આ નંબર અને પાસવર્ડથી તમે લૉગ ઇન કરશો.', 'You will log in with this number and password.'),
+      lead: t(
+        `છોકરા કે છોકરીનું નામ, મોબાઇલ નંબર અને જન્મ તારીખ લખો. ઉંમર ${JOIN_AGE.max} વર્ષ સુધીની હોય તો જ પાસવર્ડ બનશે.`,
+        `Enter the boy’s or girl’s name, the mobile number and the date of birth. A password can be made only if they are ${JOIN_AGE.max} or younger.`,
+      ),
     },
     {
       Icon: Users,
@@ -246,21 +249,31 @@ export function JoinFlow({
   };
 
   const fail = (field: Field | undefined, message: string, conflict = false) => {
-    if (field && STEP_OF[field] !== step && STEP_OF[field] >= firstStep) go(STEP_OF[field]);
+    if (field && STEP_OF[field] < step && STEP_OF[field] >= firstStep) go(STEP_OF[field]);
     setError({ field, message, conflict });
     setShake((n) => n + 1);
     if (field) requestAnimationFrame(() => refs[field]?.current?.focus());
   };
 
+  // A birth date already on an application stays allowed: the age limit is
+  // for new registrations, not for families who registered before it.
+  const birthOk = joinAgeOk(dateOfBirth) || (!!existing && dateOfBirth === existing.dateOfBirth);
+  const ageMessage = dateOfBirth && dateOfBirth < EARLIEST_BIRTH_DATE
+    ? t(`${JOIN_AGE.max} વર્ષથી વધુ ઉંમરના છોકરા-છોકરીની નોંધણી થતી નથી.`, `Boys and girls over ${JOIN_AGE.max} cannot be registered.`)
+    : t(`${JOIN_AGE.min} વર્ષથી ઓછી ઉંમરના છોકરા-છોકરીની નોંધણી થતી નથી.`, `Boys and girls under ${JOIN_AGE.min} cannot be registered.`);
+
   /** Checks one screen; the server re-validates everything. */
   const problem = (at: number): [Field, string] | null => {
-    if (at === 0) {
-      if (!phoneOk) return ['phone', t('દસ અંકનો મોબાઇલ નંબર લખો.', 'Enter a ten-digit mobile number.')];
-      if (!passwordOk) return ['password', t('પાસવર્ડ ઓછામાં ઓછા 8 અક્ષરનો રાખો.', 'Use at least 8 characters.')];
-    }
-    if (at === 1) {
+    if (at <= 1) {
       if (fullName.trim().length < 2) return ['fullName', t('ઉમેદવારનું પૂરું નામ લખો.', 'Enter the candidate’s full name.')];
+    }
+    if (at === 0 && !phoneOk) return ['phone', t('દસ અંકનો મોબાઇલ નંબર લખો.', 'Enter a ten-digit mobile number.')];
+    if (at <= 1) {
       if (!dateOfBirth) return ['dateOfBirth', t('જન્મ તારીખ પસંદ કરો.', 'Choose the date of birth.')];
+      if (!birthOk) return ['dateOfBirth', ageMessage];
+    }
+    if (at === 0 && !passwordOk) return ['password', t('પાસવર્ડ ઓછામાં ઓછા 8 અક્ષરનો રાખો.', 'Use at least 8 characters.')];
+    if (at === 1) {
       if (!fatherName.trim()) return ['fatherName', t('પિતાનું પૂરું નામ લખો.', 'Enter the father’s full name.')];
     }
     if (at === 2) {
@@ -317,6 +330,7 @@ export function JoinFlow({
     const formData = new FormData();
     formData.set('phone', phone);
     formData.set('password', password);
+    formData.set('dateOfBirth', dateOfBirth);
     formData.set('rulesVersion', RULES_VERSION);
     const result = await signUpAction(null, formData);
     if (!result.ok) {
@@ -331,7 +345,8 @@ export function JoinFlow({
         rulesRef.current?.focus();
         return;
       }
-      return fail((result.detail[0] as Field | undefined) ?? 'phone', result.message);
+      const field = (result.detail[0] as Field | undefined) ?? 'phone';
+      return fail(field, field === 'dateOfBirth' ? ageMessage : result.message);
     }
     // Signed in now: carry on to screen 2 on the same page. The refresh only
     // re-renders the server parts, such as the top bar's sign-out button; this
@@ -341,6 +356,12 @@ export function JoinFlow({
     go(1);
     router.refresh();
   }
+
+  /** The database names the field; a refused birth date is the age rule (app.join_age_ok). */
+  const failFromServer = (result: { detail: string[]; message: string }) => {
+    const field = FROM_SERVER[result.detail[0] ?? ''];
+    return fail(field, field === 'dateOfBirth' ? ageMessage : result.message);
+  };
 
   async function submitApplication() {
     try {
@@ -354,12 +375,12 @@ export function JoinFlow({
 
       if (existing) {
         const updated = await updateRegistrationAction(existing.applicationId, details);
-        if (!updated.ok) return fail(FROM_SERVER[updated.detail[0] ?? ''], updated.message);
+        if (!updated.ok) return failFromServer(updated);
       } else {
         const formData = new FormData();
         for (const [key, value] of Object.entries({ relationship, ...details })) formData.set(key, value);
         const created = await startRegistrationAction(null, formData);
-        if (!created.ok) return fail(FROM_SERVER[created.detail[0] ?? ''], created.message);
+        if (!created.ok) return failFromServer(created);
         applicationId = created.data.applicationId;
         candidateId = created.data.candidateId;
       }
@@ -525,7 +546,21 @@ export function JoinFlow({
 
           {step === 0 && !hasAccount && (
             <div key="account" className="auth-field">
-              <label className="auth-label" htmlFor="phone">{t('મોબાઇલ નંબર', 'Mobile number')}</label>
+              <label className="auth-label" htmlFor="candidate-name">{t('છોકરા / છોકરીનું પૂરું નામ', 'The boy’s or girl’s full name')}</label>
+              <div className={`auth-input${invalid('fullName')}`}>
+                <input
+                  ref={nameRef}
+                  id="candidate-name"
+                  autoComplete="off"
+                  enterKeyHint="next"
+                  maxLength={160}
+                  placeholder={t('પ્રમાણપત્ર મુજબ', 'As on the certificate')}
+                  value={fullName}
+                  onChange={(event) => { setFullName(event.target.value); setError(null); }}
+                />
+              </div>
+
+              <label className="auth-label spaced" htmlFor="phone">{t('મોબાઇલ નંબર', 'Mobile number')}</label>
               <div className={`auth-phone${invalid('phone')}${phoneOk ? ' valid' : ''}`}>
                 <span>+91</span>
                 <input
@@ -544,6 +579,24 @@ export function JoinFlow({
                 <i className="auth-tick" aria-hidden="true"><Check size={16} strokeWidth={3} /></i>
               </div>
 
+              <label className="auth-label spaced" htmlFor="birth">{t('જન્મ તારીખ', 'Date of birth')}</label>
+              <div className={`auth-input${invalid('dateOfBirth')}`}>
+                <input
+                  ref={birthRef}
+                  id="birth"
+                  type="date"
+                  min={EARLIEST_BIRTH_DATE}
+                  max={LATEST_BIRTH_DATE}
+                  value={dateOfBirth}
+                  onChange={(event) => { setDateOfBirth(event.target.value); setError(null); }}
+                />
+              </div>
+              {/* The password is offered only once the age is allowed (the samaj's rule). */}
+              {dateOfBirth && !birthOk && !error && (
+                <p role="alert" className="auth-error"><CircleHelp size={18} /><span>{ageMessage}</span></p>
+              )}
+
+              {birthOk && (<>
               <label className="auth-label spaced" htmlFor="password">{t('પાસવર્ડ બનાવો', 'Create a password')}</label>
               <div className={`auth-input${invalid('password')}`}>
                 <input
@@ -571,6 +624,7 @@ export function JoinFlow({
                 <span><Check size={13} strokeWidth={3} /></span>
                 {t('ઓછામાં ઓછા 8 અક્ષર', 'At least 8 characters')}
               </p>
+              </>)}
             </div>
           )}
 
@@ -665,6 +719,7 @@ export function JoinFlow({
                   ref={birthRef}
                   id="birth"
                   type="date"
+                  min={existing ? undefined : EARLIEST_BIRTH_DATE}
                   max={LATEST_BIRTH_DATE}
                   value={dateOfBirth}
                   onChange={(event) => { setDateOfBirth(event.target.value); setError(null); }}
