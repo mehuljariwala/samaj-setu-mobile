@@ -10,7 +10,7 @@ import { isValidLocalPhone, normalizeLocalPhone } from '@/lib/phone';
 import { isDirectoryCategory } from '@/lib/samaj-directory';
 
 /**
- * The samaj directory, on the opening screen and on home. These work signed
+ * The samaj directory, at /samaj and on home. These work signed
  * out: anyone may read it and suggest a name (the database holds a suggestion
  * back until an admin approves it). Only the pages that show the counts are
  * revalidated: a layout-wide revalidate would also throw away every cached
@@ -18,7 +18,7 @@ import { isDirectoryCategory } from '@/lib/samaj-directory';
  */
 
 function revalidateDirectory() {
-  revalidatePath('/');
+  revalidatePath('/samaj');
   revalidatePath('/home');
   revalidatePath('/admin');
   revalidatePath('/admin/directory');

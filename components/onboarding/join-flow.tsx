@@ -496,8 +496,8 @@ export function JoinFlow({
               <ArrowLeft size={20} />
             </button>
           ) : !hasAccount || member ? (
-            // A visitor came from the welcome screen; a member adding a child, from Family.
-            <Link className="round-button" href={member ? '/family' : '/'} aria-label={t('પાછળ', 'Back')}>
+            // A visitor came from the marriage bureau's slides; a member adding a child, from Family.
+            <Link className="round-button" href={member ? '/family' : '/jivansathi'} aria-label={t('પાછળ', 'Back')}>
               <ArrowLeft size={20} />
             </Link>
           ) : (

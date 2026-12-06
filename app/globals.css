@@ -2152,18 +2152,13 @@ body:has(.rules-sheet[open]) { overflow: hidden; }
 
 /* The samaj directory (20261206000200): a tile per kind of work, the people of
    one kind as call-able rows, and a form anyone can send. On home it sits
-   beside the marriage bureau under two member chips; on the opening screen it
-   follows the slides. */
+   beside the marriage bureau under two member chips; for everyone it is /samaj,
+   one of the opening screen's two choices. */
 /* The filter wraps all of home, so it lays out like .member-screen itself. */
 .samaj-dir, .samaj-dir-bureau { flex: 1 0 auto; display: flex; flex-direction: column; }
 .samaj-dir .member-chips { margin-top: 0; }
 .samaj-dir .member-chips .chip { cursor: pointer; }
-.samaj-public-screen {
-  padding: 22px var(--pad) 28px;
-  border-top: 1px solid var(--line);
-  background: linear-gradient(to bottom, color-mix(in srgb, var(--gold-tint) 60%, var(--bg)), var(--bg) 40%);
-}
-.samaj-public { --tone: var(--brand); --tone-tint: var(--brand-tint); scroll-margin-top: 12px; }
+.samaj-public { --tone: var(--brand); --tone-tint: var(--brand-tint); margin-top: 8px; scroll-margin-top: 12px; }
 .samaj-dir .samaj-public { margin-top: 12px; }
 .samaj-grid-head h2, .samaj-list-head h2 { margin: 0; font-size: 22px; font-weight: 800; line-height: 1.3; }
 .samaj-grid-head p { margin: 6px 0 0; color: var(--ink-2); font-size: 15px; line-height: 1.5; }
@@ -2240,18 +2235,32 @@ body:has(.rules-sheet[open]) { overflow: hidden; }
 .samaj-dir-trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 .samaj-dir-remove:focus-visible, .samaj-dir-add:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 
-/* The opening screen's way down to the directory. */
-.intro-directory {
-  display: flex; align-items: center; justify-content: center; gap: 8px;
-  min-height: 50px; margin-top: 10px; padding: 0 16px;
-  border: 1.5px solid color-mix(in srgb, var(--gold) 45%, transparent);
-  border-radius: 16px;
-  background: var(--gold-tint); color: var(--ink-2);
-  font-size: 15px; text-align: center;
+/* The opening screen: the slogan and two big choices, the marriage bureau and
+   the samaj directory (components/onboarding/choose.tsx). */
+.choose-screen h1 { margin: 26px 0 0; font-size: 24px; font-weight: 800; line-height: 1.3; }
+.choose-list { display: grid; gap: 14px; margin: 16px 0 18px; padding: 0; list-style: none; }
+.choose-card {
+  --c: var(--brand); --c-tint: var(--brand-tint);
+  display: flex; align-items: center; gap: 14px;
+  min-height: 132px; padding: 18px 16px;
+  border: 1.5px solid color-mix(in srgb, var(--c) 28%, var(--line));
+  border-radius: 26px;
+  background: linear-gradient(135deg, var(--c-tint), var(--surface) 70%);
+  box-shadow: 0 14px 28px -22px color-mix(in srgb, var(--c) 80%, transparent);
 }
-.intro-directory b { color: var(--ink); font-weight: 800; }
-.intro-directory > svg { flex-shrink: 0; color: var(--gold); }
-.intro-directory:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.choose-card.tone-gold { --c: var(--gold); --c-tint: var(--gold-tint); }
+.choose-card:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.choose-icon {
+  display: grid; place-items: center; flex-shrink: 0;
+  width: 64px; height: 64px;
+  border-radius: 20px;
+  background: var(--c); color: #fff;
+}
+.choose-text { flex: 1; min-width: 0; }
+.choose-text b { display: block; font-size: 22px; font-weight: 800; line-height: 1.3; }
+.choose-text small { display: block; margin-top: 4px; color: var(--ink-2); font-size: 15px; line-height: 1.45; }
+.choose-go { flex-shrink: 0; color: var(--c); }
+.intro-back { margin-bottom: 10px; }
 
 /* Admin: names waiting for the directory. */
 .admin-link-count {

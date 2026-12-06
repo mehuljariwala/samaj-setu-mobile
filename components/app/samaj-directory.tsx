@@ -1,7 +1,8 @@
 'use client';
 
-import { useState, useTransition } from 'react';
-import { useRouter } from 'next/navigation';
+import Link from 'next/link';
+import { useEffect, useRef, useState, useTransition } from 'react';
+import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import {
   ArrowLeft, Briefcase, Building2, Calculator, Check, CircleHelp, FlaskConical, GraduationCap, HardHat, Heart,
   Landmark, MessageCircle, Phone, Plus, Scale, Shirt, Sparkles, Stethoscope, Trash2, Users, Vote, Wrench, X,
@@ -13,7 +14,7 @@ import type { Lang } from '@/lib/i18n';
 import { translator } from '@/lib/i18n';
 import { formatPhone } from '@/lib/org';
 import { isValidLocalPhone } from '@/lib/phone';
-import { SAMAJ_DIRECTORY } from '@/lib/samaj-directory';
+import { SAMAJ_DIRECTORY, isDirectoryCategory } from '@/lib/samaj-directory';
 import type { Bilingual, DirectoryCategoryId, DirectoryCounts } from '@/lib/samaj-directory';
 
 const ICONS: Record<DirectoryCategoryId, typeof Briefcase> = {
@@ -43,13 +44,23 @@ type Field = 'category' | 'name' | 'role' | 'phone' | 'address';
  * waits for an admin (20261206000200), so the form says so rather than
  * showing the name.
  *
- * On the opening screen it stands alone. On home it sits beside the marriage
- * bureau (the rest of home, passed in as children) under two tabs.
+ * The open kind is in the address (?k=doctors), so the phone's back button
+ * returns to the tiles and one kind's list can be shared on its own.
+ *
+ * At /samaj it stands alone, with `backHref` for the way out. On home it sits
+ * beside the marriage bureau (the rest of home, passed in as children) under
+ * two tabs.
  */
-export function SamajDirectory({ lang, counts, children }: { lang: Lang; counts: DirectoryCounts; children?: React.ReactNode }) {
+export function SamajDirectory({ lang, counts, backHref, children }: {
+  lang: Lang;
+  counts: DirectoryCounts;
+  backHref?: string;
+  children?: React.ReactNode;
+}) {
   const t = translator(lang);
-  const [tab, setTab] = useState<'bureau' | 'directory'>('bureau');
-  const directory = <Directory lang={lang} counts={counts} />;
+  const opened = useSearchParams().has('k');
+  const [tab, setTab] = useState<'bureau' | 'directory'>(opened ? 'directory' : 'bureau');
+  const directory = <Directory lang={lang} counts={counts} backHref={backHref} />;
   if (!children) return directory;
 
   return (
@@ -81,11 +92,17 @@ export function SamajDirectory({ lang, counts, children }: { lang: Lang; counts:
   );
 }
 
-function Directory({ lang, counts }: { lang: Lang; counts: DirectoryCounts }) {
+function Directory({ lang, counts, backHref }: { lang: Lang; counts: DirectoryCounts; backHref?: string }) {
   const t = translator(lang);
   const say = (text: Bilingual) => t(text.gu, text.en);
   const router = useRouter();
-  const [open, setOpen] = useState<DirectoryCategoryId | null>(null);
+  const pathname = usePathname();
+  const k = useSearchParams().get('k');
+  const open = isDirectoryCategory(k) ? k : null;
+  /** Lists this page put on the browser's history, so its back arrow can take them off again. */
+  const pushed = useRef(0);
+  /** Kinds already asked for, so a list is read once however often it is opened. */
+  const asked = useRef(new Set<DirectoryCategoryId>());
   // Each kind is read the first time it is opened, then kept for the visit.
   const [lists, setLists] = useState<Partial<Record<DirectoryCategoryId, DirectoryEntry[]>>>({});
   const [loadFailed, setLoadFailed] = useState(false);
@@ -99,17 +116,30 @@ function Directory({ lang, counts }: { lang: Lang; counts: DirectoryCounts }) {
   const formCategory = SAMAJ_DIRECTORY.find((c) => c.id === form.category);
   const people = open ? lists[open] : undefined;
 
-  const load = (id: DirectoryCategoryId) => start(async () => {
-    const result = await listDirectoryAction(id);
-    if (result.ok) setLists((all) => ({ ...all, [id]: result.data }));
-    else setLoadFailed(true);
-  });
+  // Opened by a tap, the phone's back or forward button, or a shared link.
+  useEffect(() => {
+    if (!open || asked.current.has(open)) return;
+    asked.current.add(open);
+    start(async () => {
+      const result = await listDirectoryAction(open);
+      if (result.ok) return setLists((all) => ({ ...all, [open]: result.data }));
+      asked.current.delete(open);
+      setLoadFailed(true);
+    });
+  }, [open, start]);
 
   const show = (id: DirectoryCategoryId | null) => {
-    setOpen(id);
     setLoadFailed(false);
     setSent('');
-    if (id && !lists[id]) load(id);
+    if (id) {
+      pushed.current += 1;
+      window.history.pushState(null, '', `?k=${id}`);
+    } else if (pushed.current > 0) {
+      pushed.current -= 1;
+      window.history.back();
+    } else {
+      window.history.replaceState(null, '', pathname);
+    }
     // The list replaces the tiles, so bring its heading into view.
     document.getElementById('samaj-directory')?.scrollIntoView({ block: 'start' });
   };
@@ -146,7 +176,8 @@ function Directory({ lang, counts }: { lang: Lang; counts: DirectoryCounts }) {
         closeForm();
         if (result.data.live) {
           setSent(t('ઉમેરાઈ ગયું.', 'Added.'));
-          load(id);
+          const fresh = await listDirectoryAction(id);
+          if (fresh.ok) setLists((all) => ({ ...all, [id]: fresh.data }));
           router.refresh();
         } else {
           setSent(t(
@@ -195,10 +226,20 @@ function Directory({ lang, counts }: { lang: Lang; counts: DirectoryCounts }) {
           <h2>{say(category.label)}</h2>
         </div>
       ) : (
+        <>
+        {backHref && (
+          <div className="admin-detail-top">
+            <Link className="round-button" href={backHref} aria-label={t('પાછા', 'Back')}>
+              <ArrowLeft size={20} />
+            </Link>
+            <span>{t('સમાજ ડિરેક્ટરી', 'Samaj directory')}</span>
+          </div>
+        )}
         <div className="samaj-grid-head">
           <h2>{t('કયા કામવાળા જોઈએ છે?', 'Who are you looking for?')}</h2>
           <p>{t('કામ પર દબાવો. એ કામ કરતા સમાજના સભ્યોની યાદી ખૂલશે.', 'Tap a kind of work to see the samaj members who do it.')}</p>
         </div>
+        </>
       )}
 
       {sent && <output className="samaj-sent"><Check size={18} strokeWidth={2.6} />{sent}</output>}

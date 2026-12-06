@@ -2,17 +2,18 @@
 
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
-import { ArrowDown, ArrowRight, LogIn } from 'lucide-react';
+import { ArrowLeft, ArrowRight, LogIn } from 'lucide-react';
 
 import type { Lang } from '@/lib/i18n';
 import { translator } from '@/lib/i18n';
 import { NON_COMMERCIAL } from '@/lib/rules';
 import { CommunityArt, ConsentArt, VerifiedArt } from './art';
-import { Slogan } from './slogan';
 
 /**
- * The welcome screen: three short slides that turn by themselves — who it is
- * for, why it is safe, who decides what is shared — and one button.
+ * જીવનસાથી, the marriage bureau's welcome (/jivansathi): three short slides
+ * that turn by themselves — who it is for, why it is safe, who decides what is
+ * shared — and one button. The opening screen's other choice is the samaj
+ * directory.
  *
  * The slides explain; they are not a gate. The button goes straight to
  * registration from any slide, and "Log in" sits under it for a returning
@@ -24,7 +25,7 @@ import { Slogan } from './slogan';
  * Where motion is switched off (`prefers-reduced-motion`) there is no fill,
  * no end event, and the slides wait to be swiped, tapped or arrowed through.
  */
-export function Intro({ lang, directory = false }: { lang: Lang; directory?: boolean }) {
+export function Intro({ lang }: { lang: Lang }) {
   const t = translator(lang);
   const [index, setIndex] = useState(0);
   const [direction, setDirection] = useState<'next' | 'back'>('next');
@@ -82,7 +83,13 @@ export function Intro({ lang, directory = false }: { lang: Lang; directory?: boo
       aria-roledescription="carousel"
       aria-label={t('સમાજ સેતુનો પરિચય', 'About Samaj Setu')}
     >
-      <Slogan t={t} />
+      {/* Back to the opening screen's two choices. */}
+      <div className="admin-detail-top intro-back">
+        <Link className="round-button" href="/" aria-label={t('પાછા', 'Back')}>
+          <ArrowLeft size={20} />
+        </Link>
+        <span>{t('જીવનસાથી', 'Life partner')}</span>
+      </div>
 
       <ol className="intro-progress">
         {slides.map((item, i) => (
@@ -143,16 +150,6 @@ export function Intro({ lang, directory = false }: { lang: Lang; directory?: boo
           {t('નોંધણી શરૂ કરો', 'Start registration')}
           <ArrowRight size={20} />
         </Link>
-
-        {/* The samaj directory sits under the slides, open to everyone. */}
-        {directory && (
-          <a className="intro-directory" href="#samaj-directory">
-            <span>
-              {t('ડૉક્ટર, વકીલ, શિક્ષક…', 'Doctors, lawyers, teachers…')} <b>{t('સમાજ ડિરેક્ટરી જુઓ', 'See the samaj directory')}</b>
-            </span>
-            <ArrowDown size={18} />
-          </a>
-        )}
 
         <Link className="intro-login" href="/sign-in">
           <LogIn size={18} />
