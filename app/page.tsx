@@ -1,8 +1,30 @@
+import type { Metadata } from 'next';
 import { redirect } from 'next/navigation';
 
+import { JsonLd } from '@/components/app/json-ld';
 import { AppShell } from '@/components/app/shell';
 import { Choose } from '@/components/onboarding/choose';
 import { loadPublicPage, homeFor } from '@/lib/data/guards';
+import { SAMAJ, TRUST } from '@/lib/org';
+
+export const metadata: Metadata = {
+  title: 'ગુજરાતી ખત્રી સમાજ | Gujarati Khatri Samaj · સમાજ સેતુ',
+  description:
+    'ગુજરાતી ખત્રી સમાજ: સમાજમાં જ જીવનસાથીની શોધ અને ડૉક્ટર, વકીલ, શિક્ષક અને બીજા સભ્યોની સમાજ ડિરેક્ટરી. '
+    + 'Gujarati Khatri Samaj, Surat: marriage bureau and samaj directory, supported by Chandan Charitable Trust.',
+  alternates: { canonical: '/' },
+  robots: { index: true, follow: true },
+};
+
+/** The name Google shows for the site in its results. */
+const SITE = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: SAMAJ.name.gu,
+  alternateName: [SAMAJ.name.en, 'Khatri Samaj', 'ખત્રી સમાજ', 'Samaj Setu', 'સમાજ સેતુ'],
+  url: SAMAJ.site,
+  publisher: { '@type': 'Organization', name: TRUST.name.en, alternateName: TRUST.name.gu },
+};
 
 /**
  * The opening screen, for a visitor who is not signed in: two choices, the
@@ -19,6 +41,7 @@ export default async function WelcomePage() {
 
   return (
     <AppShell lang={lang} context={context}>
+      <JsonLd data={SITE} />
       <Choose lang={lang} />
     </AppShell>
   );

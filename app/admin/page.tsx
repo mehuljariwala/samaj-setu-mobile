@@ -1,10 +1,10 @@
 import Link from 'next/link';
-import { BookUser, ChevronRight, CopyCheck, RotateCcw, Search, Shield, Users } from 'lucide-react';
+import { BookUser, CalendarClock, ChevronRight, CopyCheck, Megaphone, RotateCcw, Search, Shield, Users } from 'lucide-react';
 
 import { AppShell } from '@/components/app/shell';
 import { FreePlanUsageCard } from '@/components/app/free-plan-usage';
 import { AdminCaughtUpArt } from '@/components/onboarding/art';
-import { loadAdminPage } from '@/lib/data/guards';
+import { isAdmin, loadAdminPage } from '@/lib/data/guards';
 import { getFamilyCounts, getFamilyQueue, getFreePlanUsage, type FamilyFilter } from '@/lib/data/admin';
 import { listWaitingDirectory } from '@/lib/data/directory';
 import { familyTag, identityStage, rowHref } from '@/lib/family-stages';
@@ -93,6 +93,28 @@ export default async function AdminPage({
               </small>
             </span>
             {directoryWaiting > 0 && <i className="admin-link-count">{directoryWaiting}</i>}
+            <ChevronRight size={19} />
+          </Link>
+        )}
+
+        {isAdmin(context) && (
+          <Link className="admin-link-row" href="/admin/over-age">
+            <span className="admin-account-icon"><CalendarClock size={18} /></span>
+            <span>
+              <b>{t('૩૨ વર્ષથી ઉપર', 'Past 32')}</b>
+              <small>{t('WhatsApp ગ્રુપ માટે લિસ્ટ, પછી બંધ કરો', 'List for the WhatsApp group, then switch off')}</small>
+            </span>
+            <ChevronRight size={19} />
+          </Link>
+        )}
+
+        {context.roles.includes('superadmin') && (
+          <Link className="admin-link-row" href="/admin/announce">
+            <span className="admin-account-icon"><Megaphone size={18} /></span>
+            <span>
+              <b>{t('બધા પરિવારોને સંદેશ', 'Message every family')}</b>
+              <small>{t('મીટિંગ કે સમાજની જાહેરાત, ઍપમાં અને ફોન પર', 'A meeting or samaj notice, in the app and on phones')}</small>
+            </span>
             <ChevronRight size={19} />
           </Link>
         )}

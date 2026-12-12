@@ -31,8 +31,8 @@ export default async function DirectoryReviewPage() {
         <p className="admin-alert">
           <ShieldAlert size={18} />
           {t(
-            'કોઈ પણ લૉગ ઇન વગર નામ મોકલી શકે છે. નંબર સાચો અને વ્યક્તિ સમાજની છે તેની ખાતરી કરીને જ મંજૂર કરો — મંજૂર થયા પછી નામ, નંબર અને સરનામું બધાને દેખાશે.',
-            'Anyone can send a name without logging in. Approve only once you are sure the number is right and the person is of the samaj — once approved, the name, number and address are shown to everyone.',
+            'કોઈ પણ લૉગ ઇન વગર નામ મોકલી શકે છે. નંબર સાચો અને વ્યક્તિ સમાજની છે તેની ખાતરી કરીને જ મંજૂર કરો — મંજૂર થયા પછી નામ, નંબર અને સરનામું બધાને દેખાશે, અને Google પર શોધતાં પણ મળી શકશે.',
+            'Anyone can send a name without logging in. Approve only once you are sure the number is right and the person is of the samaj — once approved, the name, number and address are shown to everyone, and Google can find them too.',
           )}
         </p>
         <h2 className="admin-h2">{t('મંજૂરી માટે બાકી નામ', 'Names waiting for approval')}</h2>

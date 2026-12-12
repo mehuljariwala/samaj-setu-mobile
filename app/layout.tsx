@@ -5,15 +5,19 @@ import { EngagementPopup } from '@/components/app/engagement-popup';
 import { OfflineNotice } from '@/components/app/offline-notice';
 import { Splash } from '@/components/app/splash';
 import { LANG_COOKIE, SPLASH_COOKIE, isLang } from '@/lib/i18n';
+import { SAMAJ } from '@/lib/org';
 import './globals.css';
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SAMAJ.site),
   title: 'સમાજ સેતુ · ગુજરાતી ખત્રી સમાજ',
-  description: 'A private Gujarati-first matrimonial directory for the Khatri Kshatriya community.',
-  icons: { icon: '/favicon.svg' },
+  description: 'ગુજરાતી ખત્રી સમાજ (Gujarati Khatri Samaj): જીવનસાથી મેરેજ બ્યુરો અને સમાજ ડિરેક્ટરી.',
+  icons: { icon: '/favicon.svg', apple: '/icon-192.png' },
   appleWebApp: { capable: true, title: 'Samaj Setu', statusBarStyle: 'default' },
-  // Spec §9: a shared link must not leak anything about a candidate, so no
-  // page in this app is ever indexed or previewed with real content.
+  // Spec §9: a shared link must not leak anything about a candidate, so a page
+  // is kept out of Google unless it opts in. Only the public pages do
+  // (opening screen, jivansathi, samaj directory, help, donate), and none of
+  // them shows a candidate.
   robots: { index: false, follow: false },
 };
 

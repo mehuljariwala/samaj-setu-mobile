@@ -2287,6 +2287,24 @@ body:has(.rules-sheet[open]) { overflow: hidden; }
 .directory-review-actions .cta, .directory-review-actions .secondary { min-height: 46px; font-size: 15px; }
 .directory-review-done { display: flex; align-items: center; gap: 6px; margin: 10px 0 0; color: var(--ink-2); font-weight: 700; }
 
+/* The samaj's message on home until read (components/app/announcement-banner.tsx),
+   in the notifications and on the admin's list of messages sent. */
+.announcement {
+  display: grid; gap: 8px;
+  margin-bottom: 14px; padding: 14px 16px;
+  border: 1px solid color-mix(in srgb, var(--gold) 30%, transparent);
+  border-radius: 20px;
+  background: var(--gold-tint);
+}
+.announcement small { display: flex; align-items: center; gap: 6px; color: var(--gold); font-size: 13px; font-weight: 700; }
+.announcement p, .directory-review .announcement-body, .notif .notif-message {
+  color: var(--ink); font-size: 15.5px; line-height: 1.6; white-space: pre-line; overflow-wrap: anywhere;
+}
+.announcement .secondary { justify-self: start; width: auto; min-height: 42px; font-size: 14.5px; }
+.announcement + .member-alert { margin-top: 0; }
+.over-age-phone { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+.over-age-off { margin-top: 12px; }
+
 .member-alert {
   display: flex; align-items: center; gap: 10px;
   margin-top: 14px; padding: 14px;

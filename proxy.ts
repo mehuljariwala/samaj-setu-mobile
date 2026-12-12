@@ -106,7 +106,8 @@ export const config = {
      * Everything except static assets and image files. Running on a PNG would
      * refresh a session for a request that never reads one. /media must stay
      * out: a refreshed cookie on a photo would stop the CDN from keeping it.
+     * The phone-alert worker is fetched on every visit and reads no session.
      */
-    '/((?!_next/static|_next/image|media/|favicon.svg|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico)$).*)',
+    '/((?!_next/static|_next/image|media/|favicon.svg|sw.js|manifest.webmanifest|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico)$).*)',
   ],
 };

@@ -170,6 +170,35 @@ export type Database = {
           { foreignKeyName: "accounts_id_fkey"; columns: ["id"]; isOneToOne: true; referencedRelation: "users"; referencedColumns: ["id"] },
         ];
       };
+      announcements: {
+        Row: {
+          id: string;
+          body: string;
+          sent_by: string | null;
+          sent_at: string;
+          recipients: number;
+          phones: number | null;
+        };
+        Insert: {
+          id?: string;
+          body: string;
+          sent_by?: string | null;
+          sent_at?: string;
+          recipients?: number;
+          phones?: number | null;
+        };
+        Update: {
+          id?: string;
+          body?: string;
+          sent_by?: string | null;
+          sent_at?: string;
+          recipients?: number;
+          phones?: number | null;
+        };
+        Relationships: [
+          { foreignKeyName: "announcements_sent_by_fkey"; columns: ["sent_by"]; isOneToOne: false; referencedRelation: "accounts"; referencedColumns: ["id"] },
+        ];
+      };
       app_settings: {
         Row: {
           id: boolean;
@@ -1151,6 +1180,32 @@ export type Database = {
           { foreignKeyName: "notifications_candidate_id_fkey"; columns: ["candidate_id"]; isOneToOne: false; referencedRelation: "candidates"; referencedColumns: ["id"] },
         ];
       };
+      push_subscriptions: {
+        Row: {
+          endpoint: string;
+          account_id: string;
+          p256dh: string;
+          auth: string;
+          created_at: string;
+        };
+        Insert: {
+          endpoint: string;
+          account_id: string;
+          p256dh: string;
+          auth: string;
+          created_at?: string;
+        };
+        Update: {
+          endpoint?: string;
+          account_id?: string;
+          p256dh?: string;
+          auth?: string;
+          created_at?: string;
+        };
+        Relationships: [
+          { foreignKeyName: "push_subscriptions_account_id_fkey"; columns: ["account_id"]; isOneToOne: false; referencedRelation: "accounts"; referencedColumns: ["id"] },
+        ];
+      };
       registration_applications: {
         Row: {
           id: string;
@@ -1547,6 +1602,10 @@ export type Database = {
         };
         Returns: Json;
       };
+      admin_announcements: {
+        Args: Record<PropertyKey, never>;
+        Returns: Json;
+      };
       admin_approve_samaj_directory_entry: {
         Args: {
           p_id?: string;
@@ -1639,6 +1698,14 @@ export type Database = {
         };
         Returns: { candidate_id: string | null; public_code: string | null; full_name: string | null; city: string | null; relationship: Database["public"]["Enums"]["relationship"] | null; stage: string | null; application_id: string | null; application_status: Database["public"]["Enums"]["application_status"] | null; submitted_at: string | null; review_due_at: string | null; overdue: boolean | null; resubmit_count: number | null; has_certificate: boolean | null; open_duplicates: number | null; revision_id: string | null; revision_status: Database["public"]["Enums"]["revision_status"] | null; revision_submitted_at: string | null; published_revision_id: string | null }[];
       };
+      admin_finish_announcement: {
+        Args: {
+          p_id?: string;
+          p_phones?: number;
+          p_gone?: string[];
+        };
+        Returns: undefined;
+      };
       admin_list_accounts: {
         Args: {
           p_query?: string;
@@ -1653,6 +1720,10 @@ export type Database = {
           p_candidate_id?: string;
         };
         Returns: Json;
+      };
+      admin_over_age: {
+        Args: Record<PropertyKey, never>;
+        Returns: { candidate_id: string | null; public_code: string | null; full_name: string | null; gender: Database["public"]["Enums"]["gender"] | null; date_of_birth: string | null; age: number | null; city: string | null; stage: string | null; phones: string[] | null; switch_off: boolean | null }[];
       };
       admin_profiles: {
         Args: {
@@ -1710,6 +1781,12 @@ export type Database = {
         Args: Record<PropertyKey, never>;
         Returns: { id: string | null; category: string | null; name: string | null; role: string | null; phone: string | null; address: string | null; from_family: boolean | null; created_at: string | null }[];
       };
+      admin_send_announcement: {
+        Args: {
+          p_body?: string;
+        };
+        Returns: Json;
+      };
       admin_set_account_status: {
         Args: {
           p_account_id?: string;
@@ -1744,6 +1821,10 @@ export type Database = {
         Args: {
           p_account_id?: string;
         };
+        Returns: Json;
+      };
+      admin_switch_off_over_age: {
+        Args: Record<PropertyKey, never>;
         Returns: Json;
       };
       admin_update_settings: {
@@ -2056,6 +2137,14 @@ export type Database = {
         };
         Returns: undefined;
       };
+      save_push_subscription: {
+        Args: {
+          p_endpoint?: string;
+          p_p256dh?: string;
+          p_auth?: string;
+        };
+        Returns: undefined;
+      };
       send_interest: {
         Args: {
           p_from_candidate?: string;
@@ -2154,7 +2243,7 @@ export type Database = {
       media_status: "pending_review" | "approved" | "rejected";
       media_visibility: "private" | "on_request" | "members";
       membership_role: "candidate" | "guardian" | "viewer";
-      notification_kind: "registration_submitted" | "registration_decided" | "biodata_decided" | "access_request_decided" | "interest_received" | "interest_responded" | "photo_request_received" | "photo_request_decided" | "review_overdue";
+      notification_kind: "registration_submitted" | "registration_decided" | "biodata_decided" | "access_request_decided" | "interest_received" | "interest_responded" | "photo_request_received" | "photo_request_decided" | "review_overdue" | "announcement";
       publication_status: "not_started" | "draft" | "in_review" | "correction_requested" | "published" | "unpublished" | "rejected";
       relationship: "self" | "son" | "daughter" | "brother" | "sister" | "ward" | "other";
       review_action: "approve" | "request_correction" | "reject" | "reopen" | "claim" | "release";

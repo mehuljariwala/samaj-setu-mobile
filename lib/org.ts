@@ -80,6 +80,8 @@ export const TRUST: TrustDetails = {
  */
 export const SAMAJ = {
   name: { gu: 'ગુજરાતી ખત્રી સમાજ', en: 'Gujarati Khatri Samaj' },
+  /** The live address, for Google (sitemap, canonical links) and phone alerts. */
+  site: 'https://www.gujaratikhatrisamaj.com',
   slogan: ['એક ખત્રી એક સમાજ', 'ગુજરાતી ખત્રી એક સમાજ'],
   /** The same words in Devanagari, for a phone with a Hindi voice but no Gujarati one. */
   sloganDevanagari: ['एक खत्री एक समाज', 'गुजराती खत्री एक समाज'],

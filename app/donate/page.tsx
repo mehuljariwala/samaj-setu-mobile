@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import {
@@ -11,6 +12,15 @@ import { translator } from '@/lib/i18n';
 import { TRUST } from '@/lib/org';
 
 const QR = '/donate/chandan-trust-upi-qr.png';
+
+export const metadata: Metadata = {
+  title: 'ચંદન ચેરીટેબલ ટ્રસ્ટને સહયોગ · ગુજરાતી ખત્રી સમાજ | Donate to Chandan Charitable Trust',
+  description:
+    'સમાજ સેતુ ચલાવતા ચંદન ચેરીટેબલ ટ્રસ્ટ, સુરતને UPI કે બેંક ટ્રાન્સફરથી સહયોગ. '
+    + 'Support Chandan Charitable Trust, Surat, which runs Samaj Setu for the Gujarati Khatri Samaj.',
+  alternates: { canonical: '/donate' },
+  robots: { index: true, follow: true },
+};
 
 /**
  * Giving to Chandan Charitable Trust, which runs Samaj Setu: the bank's own

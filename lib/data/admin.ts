@@ -256,6 +256,22 @@ export async function setCandidateGender(candidateId: string, gender: Enums<'gen
   ) as unknown as { gender: Enums<'gender'>; withdrawn_interests: number };
 }
 
+/** The boys and girls past 32, still on the site, with the numbers that run them (20261212000100). */
+export async function listOverAge() {
+  await requireStaff();
+  const supabase = await createSupabaseServerClient();
+  return unwrap(await supabase.rpc('admin_over_age'));
+}
+
+export type OverAgeRow = Awaited<ReturnType<typeof listOverAge>>[number];
+
+/** Switches off every family on that list that runs no younger profile. */
+export async function switchOffOverAge() {
+  await requireStaff();
+  const supabase = await createSupabaseServerClient();
+  return unwrap(await supabase.rpc('admin_switch_off_over_age')) as unknown as { profiles: number; accounts: number };
+}
+
 /** Between the Khatri samaj and Sanatan (migration 20261024000300). */
 export async function setCandidateSanatan(candidateId: string, sanatan: boolean) {
   await requireStaff();

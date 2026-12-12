@@ -1,14 +1,41 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import {
   ArrowLeft, BadgeIndianRupee, Camera, ChevronDown, ChevronRight, FileLock2, KeyRound, LockKeyhole,
   MessageCircle, Phone, PhoneCall, ShieldCheck,
 } from 'lucide-react';
 
+import { JsonLd } from '@/components/app/json-ld';
 import { AppShell } from '@/components/app/shell';
 import { SupportArt } from '@/components/onboarding/art';
 import { homeFor, loadPublicPage } from '@/lib/data/guards';
 import { translator } from '@/lib/i18n';
-import { TRUST, formatPhone } from '@/lib/org';
+import { SAMAJ, TRUST, formatPhone } from '@/lib/org';
+
+export const metadata: Metadata = {
+  title: 'મદદ અને સંપર્ક · ગુજરાતી ખત્રી સમાજ | Gujarati Khatri Samaj contacts',
+  description:
+    `સંપર્ક તથા સહયોગી સભ્યો: ${TRUST.helpline.map((p) => p.name.gu).join(', ')}. `
+    + `Contacts and supporting members: ${TRUST.helpline.map((p) => p.name.en).join(', ')}.`,
+  alternates: { canonical: '/support' },
+  robots: { index: true, follow: true },
+};
+
+/** The samaj and the people on this page, so a search for any of their names can find it. */
+const ORGANIZATION = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: SAMAJ.name.en,
+  alternateName: [SAMAJ.name.gu, 'Khatri Samaj', 'ખત્રી સમાજ', 'Samaj Setu', 'સમાજ સેતુ'],
+  url: SAMAJ.site,
+  sponsor: { '@type': 'Organization', name: TRUST.name.en, alternateName: TRUST.name.gu },
+  member: TRUST.helpline.map((p) => ({
+    '@type': 'Person',
+    name: p.name.en,
+    alternateName: p.name.gu,
+    ...(p.role ? { jobTitle: p.role.en } : {}),
+  })),
+};
 
 /**
  * Reachable signed out, because spec §2 allows "essential policy and support
@@ -99,6 +126,7 @@ export default async function SupportPage() {
 
   return (
     <AppShell lang={lang} context={context} acting={acting} member={member} help={false}>
+      <JsonLd data={ORGANIZATION} />
       <section className="member-screen support-screen tone-rose">
         <div className="admin-detail-top">
           <Link className="round-button" href={homeFor(context)} aria-label={t('પાછા', 'Back')}>
@@ -135,12 +163,15 @@ export default async function SupportPage() {
         <ul className="support-people">
           {TRUST.helpline.map((person, i) => {
             const name = t(person.name.gu, person.name.en);
+            const otherName = t(person.name.en, person.name.gu);
             return (
               <li key={person.phone} className={`tone-${tones[i % tones.length]}`} style={{ '--i': i } as React.CSSProperties}>
                 <span className="support-avatar" aria-hidden="true">{name.charAt(0)}</span>
                 <span className="support-who">
                   <b>{name}</b>
                   {person.role && <small>{t(person.role.gu, person.role.en)}</small>}
+                  {/* The name in the other script too, so a search in either finds it. */}
+                  <small lang={lang === 'gu' ? 'en' : 'gu'}>{otherName}</small>
                   <small>{formatPhone(person.phone)}</small>
                 </span>
                 <a

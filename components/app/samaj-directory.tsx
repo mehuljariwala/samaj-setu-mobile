@@ -51,16 +51,18 @@ type Field = 'category' | 'name' | 'role' | 'phone' | 'address';
  * beside the marriage bureau (the rest of home, passed in as children) under
  * two tabs.
  */
-export function SamajDirectory({ lang, counts, backHref, children }: {
+export function SamajDirectory({ lang, counts, backHref, initial, children }: {
   lang: Lang;
   counts: DirectoryCounts;
   backHref?: string;
+  /** Lists the server already read (a shared /samaj?k= link), so they arrive in the page itself. */
+  initial?: Partial<Record<DirectoryCategoryId, DirectoryEntry[]>>;
   children?: React.ReactNode;
 }) {
   const t = translator(lang);
   const opened = useSearchParams().has('k');
   const [tab, setTab] = useState<'bureau' | 'directory'>(opened ? 'directory' : 'bureau');
-  const directory = <Directory lang={lang} counts={counts} backHref={backHref} />;
+  const directory = <Directory lang={lang} counts={counts} backHref={backHref} initial={initial} />;
   if (!children) return directory;
 
   return (
@@ -92,7 +94,12 @@ export function SamajDirectory({ lang, counts, backHref, children }: {
   );
 }
 
-function Directory({ lang, counts, backHref }: { lang: Lang; counts: DirectoryCounts; backHref?: string }) {
+function Directory({ lang, counts, backHref, initial = {} }: {
+  lang: Lang;
+  counts: DirectoryCounts;
+  backHref?: string;
+  initial?: Partial<Record<DirectoryCategoryId, DirectoryEntry[]>>;
+}) {
   const t = translator(lang);
   const say = (text: Bilingual) => t(text.gu, text.en);
   const router = useRouter();
@@ -102,9 +109,9 @@ function Directory({ lang, counts, backHref }: { lang: Lang; counts: DirectoryCo
   /** Lists this page put on the browser's history, so its back arrow can take them off again. */
   const pushed = useRef(0);
   /** Kinds already asked for, so a list is read once however often it is opened. */
-  const asked = useRef(new Set<DirectoryCategoryId>());
+  const asked = useRef(new Set(Object.keys(initial) as DirectoryCategoryId[]));
   // Each kind is read the first time it is opened, then kept for the visit.
-  const [lists, setLists] = useState<Partial<Record<DirectoryCategoryId, DirectoryEntry[]>>>({});
+  const [lists, setLists] = useState(initial);
   const [loadFailed, setLoadFailed] = useState(false);
   const [adding, setAdding] = useState(false);
   const [form, setForm] = useState({ category: '', name: '', role: '', phone: '', address: '', website: '' });

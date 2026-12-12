@@ -5,12 +5,16 @@ import {
 } from 'lucide-react';
 
 import { AddressPopup } from '@/components/app/address-popup';
+import { AnnouncementBanner } from '@/components/app/announcement-banner';
+import { PhoneAlerts } from '@/components/app/phone-alerts';
 import { AppShell } from '@/components/app/shell';
 import { SamajDirectory } from '@/components/app/samaj-directory';
+import { unreadAnnouncement } from '@/lib/data/announcements';
 import { firstAddressGap } from '@/lib/data/biodata';
 import { directoryCounts } from '@/lib/data/directory';
 import { loadMemberPage } from '@/lib/data/guards';
 import { translator } from '@/lib/i18n';
+import { VAPID_PUBLIC_KEY } from '@/lib/push';
 import type { CandidateSummary } from '@/lib/data/session';
 import type { T } from '@/lib/i18n';
 
@@ -35,6 +39,8 @@ export default async function HomePage() {
     console.error('samaj directory unavailable', error);
     return null;
   });
+  // In support mode the family's messages stay unread until the family sees them.
+  const announcement = context.support ? null : await unreadAnnouncement().catch(() => null);
 
   const name = (context.account?.display_name?.trim() || acting?.full_name || '').split(' ')[0];
   const step = acting ? nextStep(acting, t) : null;
@@ -142,6 +148,12 @@ export default async function HomePage() {
         <AddressPopup lang={lang} candidateId={noAddress.id} name={noAddress.full_name} self={noAddress.is_self} />
       )}
       <section className={`member-screen tone-${step?.tone ?? 'rose'}`}>
+        {announcement && (
+          <AnnouncementBanner lang={lang} id={announcement.id} message={announcement.message} sentAt={announcement.created_at} />
+        )}
+        {!context.support && context.account && (
+          <PhoneAlerts lang={lang} publicKey={VAPID_PUBLIC_KEY} accountId={context.account.id} />
+        )}
         {directory ? <SamajDirectory lang={lang} counts={directory}>{bureau}</SamajDirectory> : bureau}
       </section>
     </AppShell>

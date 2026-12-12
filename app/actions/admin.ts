@@ -58,6 +58,14 @@ export async function setCandidateSanatanAction(
   });
 }
 
+export async function switchOffOverAgeAction(): Promise<ActionResult<{ profiles: number; accounts: number }>> {
+  return actionResult(async () => {
+    const result = await admin.switchOffOverAge();
+    revalidatePath('/', 'layout');
+    return result;
+  });
+}
+
 export async function resolveDuplicateAction(
   id: string,
   status: 'confirmed' | 'not_duplicate',
