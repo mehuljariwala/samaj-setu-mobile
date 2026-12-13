@@ -19,10 +19,12 @@ type TrustDetails = {
   email: string;
   /**
    * The samaj volunteers who take calls, in the order the community's own
-   * notice prints them. Ten digits, no +91 — `formatPhone` adds it.
+   * notice prints them, by first name only (the samaj asked, 2026-12-13).
+   * Ten digits, no +91 — `formatPhone` adds it; someone without a number is
+   * listed without the call and WhatsApp buttons.
    * `role` is printed under the name when the notice gives one.
    */
-  helpline: { name: { gu: string; en: string }; phone: string; role?: { gu: string; en: string } }[];
+  helpline: { name: { gu: string; en: string }; phone?: string; role?: { gu: string; en: string } }[];
   /**
    * Where a family can give to the trust (/donate), as on the bank's own UPI
    * card and cheque book. The QR is that card's, cropped, in
@@ -45,10 +47,10 @@ export const TRUST: TrustDetails = {
   phone: '',
   email: '',
   helpline: [
-    { name: { gu: 'મેહુલભાઈ જરીવાલા', en: 'Mehulbhai Jariwala' }, phone: '8866669302', role: { gu: 'સોફ્ટવેર ડેવલપર', en: 'Software developer' } },
-    { name: { gu: 'ઉમેશભાઈ બારડોલીયા', en: 'Umeshbhai Bardoliya' }, phone: '9727735380' },
-    { name: { gu: 'હિરેન પંડિત', en: 'Hiren Pandit' }, phone: '8460261781' },
-    { name: { gu: 'રિતેશ બારડોલીયા', en: 'Ritesh Bardoliya' }, phone: '9825035380' },
+    { name: { gu: 'મેહુલભાઈ', en: 'Mehulbhai' }, role: { gu: 'સોફ્ટવેર ડેવલપર', en: 'Software developer' } },
+    { name: { gu: 'ઉમેશભાઈ', en: 'Umeshbhai' }, phone: '9727735380' },
+    { name: { gu: 'હિરેન', en: 'Hiren' }, phone: '8460261781' },
+    { name: { gu: 'રિતેશ', en: 'Ritesh' }, phone: '9825035380' },
     { name: { gu: 'સંદીપ', en: 'Sandeep' }, phone: '7567703113' },
     { name: { gu: 'ભારતીબેન', en: 'Bhartiben' }, phone: '9825905532' },
     { name: { gu: 'નયનાબેન', en: 'Nayanaben' }, phone: '9825566172' },
@@ -56,7 +58,7 @@ export const TRUST: TrustDetails = {
     { name: { gu: 'હીનાબેન', en: 'Hinaben' }, phone: '9586187013' },
     { name: { gu: 'કીર્તિબેન', en: 'Kirtiben' }, phone: '9408626436' },
     {
-      name: { gu: 'મુકેશ પસીયાવાલા', en: 'Mukesh Pasiyawala' },
+      name: { gu: 'મુકેશ', en: 'Mukesh' },
       phone: '9909599945',
       role: { gu: 'ટ્રસ્ટી, ચંદન ચેરીટેબલ ટ્રસ્ટ (સહયોગી સંસ્થા)', en: 'Trustee, Chandan Charitable Trust (supporting organisation)' },
     },

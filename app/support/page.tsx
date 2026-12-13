@@ -165,27 +165,31 @@ export default async function SupportPage() {
             const name = t(person.name.gu, person.name.en);
             const otherName = t(person.name.en, person.name.gu);
             return (
-              <li key={person.phone} className={`tone-${tones[i % tones.length]}`} style={{ '--i': i } as React.CSSProperties}>
+              <li key={person.name.en} className={`tone-${tones[i % tones.length]}`} style={{ '--i': i } as React.CSSProperties}>
                 <span className="support-avatar" aria-hidden="true">{name.charAt(0)}</span>
                 <span className="support-who">
                   <b>{name}</b>
                   {person.role && <small>{t(person.role.gu, person.role.en)}</small>}
                   {/* The name in the other script too, so a search in either finds it. */}
                   <small lang={lang === 'gu' ? 'en' : 'gu'}>{otherName}</small>
-                  <small>{formatPhone(person.phone)}</small>
+                  {person.phone && <small>{formatPhone(person.phone)}</small>}
                 </span>
-                <a
-                  className="support-act wa"
-                  href={`https://wa.me/91${person.phone}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={t(`${name}ને WhatsApp કરો`, `WhatsApp ${name}`)}
-                >
-                  <MessageCircle size={19} />
-                </a>
-                <a className="support-act call" href={`tel:+91${person.phone}`} aria-label={t(`${name}ને ફોન કરો`, `Call ${name}`)}>
-                  <Phone size={19} />
-                </a>
+                {person.phone && (
+                  <>
+                    <a
+                      className="support-act wa"
+                      href={`https://wa.me/91${person.phone}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={t(`${name}ને WhatsApp કરો`, `WhatsApp ${name}`)}
+                    >
+                      <MessageCircle size={19} />
+                    </a>
+                    <a className="support-act call" href={`tel:+91${person.phone}`} aria-label={t(`${name}ને ફોન કરો`, `Call ${name}`)}>
+                      <Phone size={19} />
+                    </a>
+                  </>
+                )}
               </li>
             );
           })}
