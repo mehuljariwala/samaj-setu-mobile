@@ -11,16 +11,16 @@ function indiaToday(now: Date): string {
 }
 
 /**
- * The same day `years` years ago. Only the year changes, which stays a real
- * date for these offsets: 18 and 32 keep 29 February on a leap year until 2100.
+ * The same day `years` years ago. 18 and 30 years before a leap year is never
+ * one, so 29 February becomes the 28th, as Postgres makes it.
  */
 function yearsAgo(years: number, now: Date): string {
   const today = indiaToday(now);
-  return `${Number(today.slice(0, 4)) - years}${today.slice(4)}`;
+  return `${Number(today.slice(0, 4)) - years}${today.slice(4).replace('-02-29', '-02-28')}`;
 }
 
-/** The samaj's ages for a new registration: 18 at least, and the 32nd birthday is the last day (2026-12-06). */
-export const JOIN_AGE = { min: 18, max: 32 } as const;
+/** The samaj's ages for a new registration: 18 at least, and the 30th birthday is the last day (32nd until 2026-12-27). */
+export const JOIN_AGE = { min: 18, max: 30 } as const;
 
 /**
  * Whether a new registration may use this birth date. The database checks the

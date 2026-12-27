@@ -28,7 +28,8 @@ export function SignOutButton({
 
   const signOut = () => start(async () => {
     await signOutAction();
-    router.replace('/');
+    // Not the opening screen: the login page carries the age notice, which the samaj wants seen here too.
+    router.replace('/sign-in');
   });
 
   if (variant === 'icon') {

@@ -14,6 +14,7 @@ import {
   attachCertificateAction, attachIdentityDocumentAction, setSanatanAction, startRegistrationAction,
   updateRegistrationAction,
 } from '@/app/actions/registration';
+import { AgeNotice } from '@/components/app/age-notice';
 import { DocumentCapture } from '@/components/app/document-capture';
 import { RulesSheet } from '@/components/onboarding/rules-sheet';
 import { getSupabaseBrowserClient } from '@/lib/supabase/browser';
@@ -258,7 +259,8 @@ export function JoinFlow({
   // A birth date already on an application stays allowed: the age limit is
   // for new registrations, not for families who registered before it.
   const birthOk = joinAgeOk(dateOfBirth) || (!!existing && dateOfBirth === existing.dateOfBirth);
-  const ageMessage = dateOfBirth && dateOfBirth < EARLIEST_BIRTH_DATE
+  const tooOld = !birthOk && !!dateOfBirth && dateOfBirth < EARLIEST_BIRTH_DATE;
+  const ageMessage = tooOld
     ? t(`${JOIN_AGE.max} વર્ષથી વધુ ઉંમરના છોકરા-છોકરીની નોંધણી થતી નથી.`, `Boys and girls over ${JOIN_AGE.max} cannot be registered.`)
     : t(`${JOIN_AGE.min} વર્ષથી ઓછી ઉંમરના છોકરા-છોકરીની નોંધણી થતી નથી.`, `Boys and girls under ${JOIN_AGE.min} cannot be registered.`);
 
@@ -585,16 +587,17 @@ export function JoinFlow({
                   ref={birthRef}
                   id="birth"
                   type="date"
-                  min={EARLIEST_BIRTH_DATE}
+                  // No `min`: Android's picker would not let an older date be chosen, so its notice would never show.
                   max={LATEST_BIRTH_DATE}
                   value={dateOfBirth}
                   onChange={(event) => { setDateOfBirth(event.target.value); setError(null); }}
                 />
               </div>
               {/* The password is offered only once the age is allowed (the samaj's rule). */}
-              {dateOfBirth && !birthOk && !error && (
+              {dateOfBirth && !birthOk && !tooOld && !error && (
                 <p role="alert" className="auth-error"><CircleHelp size={18} /><span>{ageMessage}</span></p>
               )}
+              {!birthOk && <AgeNotice lang={lang} alert={tooOld} />}
 
               {birthOk && (<>
               <label className="auth-label spaced" htmlFor="password">{t('પાસવર્ડ બનાવો', 'Create a password')}</label>
@@ -719,12 +722,12 @@ export function JoinFlow({
                   ref={birthRef}
                   id="birth"
                   type="date"
-                  min={existing ? undefined : EARLIEST_BIRTH_DATE}
                   max={LATEST_BIRTH_DATE}
                   value={dateOfBirth}
                   onChange={(event) => { setDateOfBirth(event.target.value); setError(null); }}
                 />
               </div>
+              {tooOld && <AgeNotice lang={lang} alert />}
 
               <label className="auth-label spaced" htmlFor="father">{t('પિતાનું પૂરું નામ', 'Father’s full name')}</label>
               <div className={`auth-input${invalid('fatherName', 'father_name')}`}>

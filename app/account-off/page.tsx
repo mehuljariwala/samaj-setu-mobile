@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { FilePenLine, LifeBuoy, ShieldOff } from 'lucide-react';
 
+import { AgeNotice } from '@/components/app/age-notice';
 import { AppShell } from '@/components/app/shell';
 import { SignOutButton } from '@/components/app/sign-out-button';
 import { homeFor, loadPublicPage, returningCandidate } from '@/lib/data/guards';
@@ -67,6 +68,7 @@ export default async function AccountOffPage() {
           <LifeBuoy size={18} />
           {t('સ્વયંસેવકનો સંપર્ક કરો', 'Contact a volunteer')}
         </Link>
+        {!blocked && <AgeNotice lang={lang} />}
         <SignOutButton lang={lang} />
       </section>
     </AppShell>

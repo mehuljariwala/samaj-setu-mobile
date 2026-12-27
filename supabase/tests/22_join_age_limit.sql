@@ -1,6 +1,6 @@
 -- ---------------------------------------------------------------------------
--- The samaj's age limit for new registrations (20261206000100): 18 up to and
--- including the 32nd birthday, by India's date; an application from before
+-- The samaj's age limit for new registrations (20261206000100, 30 since 20261227000400): 18 up to and
+-- including the 30th birthday, by India's date; an application from before
 -- the rule can still be corrected as long as its birth date is not changed.
 --
 -- Same conventions as 01_assertions.sql: raise on failure, silent on success.
@@ -43,7 +43,7 @@ do $$
 declare
   v_meena  uuid := '00000000-0000-4000-8000-000000000015';
   v_today  date := (now() at time zone 'Asia/Kolkata')::date;
-  v_oldest date := (v_today - interval '32 years')::date;
+  v_oldest date := (v_today - interval '30 years')::date;
   v_start  jsonb;
   v_app    uuid;
   v_cand   uuid;
@@ -53,7 +53,7 @@ begin
   perform pg_temp.ok(pg_temp.refused(format(
       $q$select public.start_registration('son', 'Ageout Onedaytoolate', %L, 'male')$q$, v_oldest - 1))
       = 'invalid: date_of_birth',
-    'a boy one day past his 32nd birthday cannot register');
+    'a boy one day past his 30th birthday cannot register');
   perform pg_temp.ok(pg_temp.refused(format(
       $q$select public.start_registration('daughter', 'Young Toosoon', %L, 'female')$q$, (v_today - interval '18 years')::date + 1))
       = 'invalid: date_of_birth',
@@ -65,13 +65,13 @@ begin
   v_start := public.start_registration('son', 'Ageok Lastday', v_oldest, 'male');
   v_app := (v_start ->> 'application_id')::uuid;
   v_cand := (v_start ->> 'candidate_id')::uuid;
-  perform pg_temp.ok(v_app is not null, 'on his 32nd birthday itself he can still register');
+  perform pg_temp.ok(v_app is not null, 'on his 30th birthday itself he can still register');
 
   perform pg_temp.ok(pg_temp.refused(format(
       'select public.update_registration(%L, p_date_of_birth => %L)', v_app, v_oldest - 1)) = 'invalid: date_of_birth',
-    'the draft cannot be moved to a birth date past 32');
+    'the draft cannot be moved to a birth date past 30');
 
-  -- An application from before the rule, now past 32, is still open to correction.
+  -- An application from before the rule, now past 30, is still open to correction.
   update public.candidates set date_of_birth = v_oldest - 400 where id = v_cand;
   perform pg_temp.ok(pg_temp.refused(format(
       'select public.update_registration(%L, p_city => %L, p_date_of_birth => %L)', v_app, 'Navsari', v_oldest - 400)) is null,
