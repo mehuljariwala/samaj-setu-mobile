@@ -26,6 +26,7 @@ const nextConfig: NextConfig = {
     // take up to two minutes to show. Keeps the free plan's egress down.
     staleTimes: { dynamic: 120 },
   },
+   allowedDevOrigins: ['boutique-developing-reid-alert.trycloudflare.com'],
 };
 
 export default nextConfig;
