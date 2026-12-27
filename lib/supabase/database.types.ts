@@ -805,6 +805,45 @@ export type Database = {
           { foreignKeyName: "candidates_published_revision_fkey"; columns: ["published_revision_id"]; isOneToOne: false; referencedRelation: "biodata_revisions"; referencedColumns: ["id"] },
         ];
       };
+      catalogs: {
+        Row: {
+          id: string;
+          slug: string;
+          key_hash: string;
+          data: Json | null;
+          draft: Json | null;
+          added_by: string | null;
+          approved_at: string | null;
+          approved_by: string | null;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          slug?: string;
+          key_hash: string;
+          data?: Json | null;
+          draft?: Json | null;
+          added_by?: string | null;
+          approved_at?: string | null;
+          approved_by?: string | null;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          slug?: string;
+          key_hash?: string;
+          data?: Json | null;
+          draft?: Json | null;
+          added_by?: string | null;
+          approved_at?: string | null;
+          approved_by?: string | null;
+          created_at?: string;
+        };
+        Relationships: [
+          { foreignKeyName: "catalogs_added_by_fkey"; columns: ["added_by"]; isOneToOne: false; referencedRelation: "accounts"; referencedColumns: ["id"] },
+          { foreignKeyName: "catalogs_approved_by_fkey"; columns: ["approved_by"]; isOneToOne: false; referencedRelation: "accounts"; referencedColumns: ["id"] },
+        ];
+      };
       community_rules: {
         Row: {
           code: string;
@@ -1721,6 +1760,13 @@ export type Database = {
         };
         Returns: Json;
       };
+      admin_decide_catalog: {
+        Args: {
+          p_slug?: string;
+          p_approve?: boolean;
+        };
+        Returns: undefined;
+      };
       admin_decide_media: {
         Args: {
           p_media_id?: string;
@@ -1926,6 +1972,21 @@ export type Database = {
         };
         Returns: string;
       };
+      catalog: {
+        Args: {
+          p_slug?: string;
+          p_key?: string;
+        };
+        Returns: Json;
+      };
+      catalog_room: {
+        Args: Record<PropertyKey, never>;
+        Returns: boolean;
+      };
+      catalogs: {
+        Args: Record<PropertyKey, never>;
+        Returns: { slug: string | null; name: string | null; place: string | null; cover: string | null; item_names: string | null; items: number | null; waiting: boolean | null }[];
+      };
       check_eligibility: {
         Args: {
           p_viewer?: string;
@@ -2108,6 +2169,13 @@ export type Database = {
         };
         Returns: string;
       };
+      remove_catalog: {
+        Args: {
+          p_slug?: string;
+          p_key?: string;
+        };
+        Returns: undefined;
+      };
       remove_job_post: {
         Args: {
           p_id?: string;
@@ -2203,6 +2271,14 @@ export type Database = {
           p_candidate_id?: string;
           p_data?: Json;
           p_source?: string;
+        };
+        Returns: Json;
+      };
+      save_catalog: {
+        Args: {
+          p_data?: Json;
+          p_slug?: string;
+          p_key?: string;
         };
         Returns: Json;
       };

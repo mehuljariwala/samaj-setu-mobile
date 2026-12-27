@@ -33,8 +33,15 @@ const THUMBNAIL: Fit = { longest: 800, shortest: 400, quality: 0.72 };
  */
 const DOCUMENT: Fit = { longest: 1600, quality: 0.72, keepUnder: 250 * 1024 };
 
+/**
+ * A business catalog's photos, at about 100 KB. Never kept as it is: these are
+ * public, and drawing one afresh also drops where the photo was taken.
+ */
+const CATALOG: Fit = { longest: 960, quality: 0.74 };
+
 export const shrinkPhoto = (file: File) => shrink(file, PHOTO);
 export const shrinkDocument = (file: File) => shrink(file, DOCUMENT);
+export const shrinkCatalogPhoto = (file: File) => shrink(file, CATALOG);
 
 /** The card-sized copy, or null if this browser cannot draw the image. */
 export async function photoThumbnail(file: File): Promise<File | null> {

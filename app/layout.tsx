@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   appleWebApp: { capable: true, title: 'Samaj Setu', statusBarStyle: 'default' },
   // Spec §9: a shared link must not leak anything about a candidate, so a page
   // is kept out of Google unless it opts in. Only the public pages do
-  // (opening screen, jivansathi, samaj directory, jobs, programs, help, donate), and none of
+  // (opening screen, jivansathi, samaj directory, jobs, programs, business catalogs, help, donate), and none of
   // them shows a candidate.
   robots: { index: false, follow: false },
 };

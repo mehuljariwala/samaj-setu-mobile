@@ -13,6 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page('/jivansathi', 0.8),
     page('/naukri', 0.8),
     page('/karyakram', 0.8),
+    page('/catalog', 0.8),
     page('/support', 0.6),
     page('/donate', 0.5),
   ];

@@ -4,8 +4,9 @@ import Link from 'next/link';
 import { useEffect, useRef, useState, useTransition } from 'react';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import {
-  ArrowLeft, Briefcase, Building2, Calculator, Check, CircleHelp, FlaskConical, GraduationCap, HardHat, Heart,
-  Landmark, MessageCircle, Phone, Plus, Scale, Shirt, Sparkles, Stethoscope, Trash2, Users, Vote, Wrench, X,
+  ArrowLeft, Briefcase, Building2, Calculator, Camera, Car, Check, CircleHelp, FlaskConical, GraduationCap, HardHat,
+  Heart, Landmark, MessageCircle, Phone, PiggyBank, Plane, Plus, Scale, Shirt, Sparkles, Stethoscope, Trash2, Users,
+  Vote, Wrench, X, Zap,
 } from 'lucide-react';
 
 import { addDirectoryEntryAction, listDirectoryAction, removeDirectoryEntryAction } from '@/app/actions/directory';
@@ -23,13 +24,18 @@ const ICONS: Record<DirectoryCategoryId, typeof Briefcase> = {
   lawyers: Scale,
   teachers: GraduationCap,
   accountants: Calculator,
+  finance: PiggyBank,
   engineers: HardHat,
+  electrical: Zap,
   textile: Shirt,
   zari: Sparkles,
   brokers: Landmark,
   chemical: FlaskConical,
   home_business: Heart,
   business: Briefcase,
+  media: Camera,
+  travel: Plane,
+  vehicles: Car,
   political: Vote,
   government: Building2,
   other: Wrench,

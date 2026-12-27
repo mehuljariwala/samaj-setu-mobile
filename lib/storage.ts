@@ -11,6 +11,8 @@ export const BUCKETS = {
   certificates: 'certificates',
   photo: 'candidate-photos',
   kundali: 'kundali',
+  /** Business catalogs' photos: no candidate, so no folder; written by the app server only. */
+  catalog: 'catalog-photos',
 } as const;
 
 export const MAX_UPLOAD_BYTES = 10 * 1024 * 1024;

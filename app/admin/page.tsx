@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { BookUser, Briefcase, CalendarClock, ChevronRight, CopyCheck, Megaphone, RotateCcw, Search, Shield, Users } from 'lucide-react';
+import { BookUser, Briefcase, CalendarClock, ChevronRight, CopyCheck, Megaphone, RotateCcw, Search, Shield, Store, Users } from 'lucide-react';
 
 import { AppShell } from '@/components/app/shell';
 import { FreePlanUsageCard } from '@/components/app/free-plan-usage';
@@ -7,6 +7,7 @@ import { AdminCaughtUpArt } from '@/components/onboarding/art';
 import { isAdmin, loadAdminPage } from '@/lib/data/guards';
 import { getFamilyCounts, getFamilyQueue, getFreePlanUsage, type FamilyFilter } from '@/lib/data/admin';
 import { listWaitingDirectory } from '@/lib/data/directory';
+import { listCatalogs } from '@/lib/data/catalogs';
 import { listJobs } from '@/lib/data/jobs';
 import { familyTag, identityStage, rowHref } from '@/lib/family-stages';
 import { translator } from '@/lib/i18n';
@@ -44,13 +45,14 @@ export default async function AdminPage({
   const page = Math.min(10, Math.max(1, Number(params.page) || 1));
   const limit = PAGE * page;
 
-  const [counts, rows, usage, directoryWaiting, jobsWaiting] = await Promise.all([
+  const [counts, rows, usage, directoryWaiting, jobsWaiting, catalogsWaiting] = await Promise.all([
     getFamilyCounts(),
     getFamilyQueue({ filter, query, limit }),
     getFreePlanUsage(),
     // Admins only; a moderator simply does not get the row.
     listWaitingDirectory().then((list) => list.length, () => null),
     isAdmin(context) ? listJobs().then((list) => list.filter((job) => job.waiting).length, () => null) : null,
+    isAdmin(context) ? listCatalogs().then((list) => list.filter((catalog) => catalog.waiting).length, () => null) : null,
   ]);
 
   const hrefFor = (key: FamilyFilter, nextPage = 1) => {
@@ -111,6 +113,22 @@ export default async function AdminPage({
               </small>
             </span>
             {jobsWaiting > 0 && <i className="admin-link-count">{jobsWaiting}</i>}
+            <ChevronRight size={19} />
+          </Link>
+        )}
+
+        {catalogsWaiting !== null && (
+          <Link className="admin-link-row" href="/catalog">
+            <span className="admin-account-icon"><Store size={18} /></span>
+            <span>
+              <b>{t('બિઝનેસ કેટલોગ', 'Business catalogs')}</b>
+              <small>
+                {catalogsWaiting
+                  ? t(`${catalogsWaiting} કેટલોગ મંજૂરી માટે બાકી`, `${catalogsWaiting} catalog(s) waiting for approval`)
+                  : t('મંજૂરી માટે કોઈ કેટલોગ બાકી નથી', 'No catalogs waiting for approval')}
+              </small>
+            </span>
+            {catalogsWaiting > 0 && <i className="admin-link-count">{catalogsWaiting}</i>}
             <ChevronRight size={19} />
           </Link>
         )}

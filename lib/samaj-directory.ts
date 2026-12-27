@@ -2,16 +2,17 @@
  * The groups of the samaj directory, and what each one asks for. The people
  * themselves are added by anyone, approved by an admin, and live in the
  * database (public.samaj_directory_entries; app.is_directory_category lists
- * the same ids, 20261206000200).
+ * the same ids, 20261227000200).
  *
  * The order is the order of the grid on the opening screen.
  */
 export type Bilingual = { gu: string; en: string };
 
 export const DIRECTORY_CATEGORY_IDS = [
-  'committee', 'doctors', 'lawyers', 'teachers', 'accountants', 'engineers',
-  'textile', 'zari', 'brokers', 'chemical', 'home_business',
-  'business', 'political', 'government', 'other',
+  'committee', 'doctors', 'lawyers', 'teachers', 'accountants', 'finance',
+  'engineers', 'electrical', 'textile', 'zari', 'brokers', 'chemical',
+  'home_business', 'business', 'media', 'travel', 'vehicles',
+  'political', 'government', 'other',
 ] as const;
 export type DirectoryCategoryId = (typeof DIRECTORY_CATEGORY_IDS)[number];
 
@@ -62,10 +63,22 @@ export const SAMAJ_DIRECTORY: DirectoryCategory[] = [
     rolePlaceholder: { gu: 'દા.ત. જીએસટી, ઇન્કમ ટેક્સ', en: 'e.g. GST, income tax' },
   },
   {
+    id: 'finance',
+    label: { gu: 'વીમો / લોન / રોકાણ', en: 'Insurance / loans / investment' },
+    roleLabel: { gu: 'શેનું કામ', en: 'What they do' },
+    rolePlaceholder: { gu: 'દા.ત. LIC, હોમ લોન, મ્યુચ્યુઅલ ફંડ', en: 'e.g. LIC, home loans, mutual funds' },
+  },
+  {
     id: 'engineers',
-    label: { gu: 'એન્જિનિયર / આર્કિટેક્ટ', en: 'Engineers / architects' },
+    label: { gu: 'એન્જિનિયર / આર્કિટેક્ટ / કોન્ટ્રાક્ટર', en: 'Engineers / architects / contractors' },
     roleLabel: { gu: 'ક્ષેત્ર / કંપની', en: 'Field / company' },
     rolePlaceholder: { gu: 'દા.ત. સિવિલ એન્જિનિયર', en: 'e.g. Civil engineer' },
+  },
+  {
+    id: 'electrical',
+    label: { gu: 'ઇલેક્ટ્રિક / રિપેરિંગ', en: 'Electrical / repairs' },
+    roleLabel: { gu: 'શેનું કામ', en: 'What they do' },
+    rolePlaceholder: { gu: 'દા.ત. ઇલેક્ટ્રિશિયન, એસી રિપેર, CCTV', en: 'e.g. Electrician, AC repair, CCTV' },
   },
   {
     id: 'textile',
@@ -104,6 +117,24 @@ export const SAMAJ_DIRECTORY: DirectoryCategory[] = [
     rolePlaceholder: { gu: 'દા.ત. ખત્રી ટેક્સટાઇલ્સ, સુરત', en: 'e.g. Khatri Textiles, Surat' },
   },
   {
+    id: 'media',
+    label: { gu: 'ફોટો / વિડિયો / ડિઝાઇન', en: 'Photo / video / design' },
+    roleLabel: { gu: 'શેનું કામ', en: 'What they do' },
+    rolePlaceholder: { gu: 'દા.ત. ફોટોગ્રાફર, ગ્રાફિક્સ, પ્રિન્ટિંગ', en: 'e.g. Photographer, graphics, printing' },
+  },
+  {
+    id: 'travel',
+    label: { gu: 'ટ્રાવેલ્સ / પાસપોર્ટ / RTO', en: 'Travel / passport / RTO' },
+    roleLabel: { gu: 'શેનું કામ', en: 'What they do' },
+    rolePlaceholder: { gu: 'દા.ત. ટૂર્સ, ટિકિટ, પાસપોર્ટ, લાઇસન્સ', en: 'e.g. Tours, tickets, passport, licence' },
+  },
+  {
+    id: 'vehicles',
+    label: { gu: 'ગાડી / ઓટો', en: 'Cars / auto' },
+    roleLabel: { gu: 'શેનું કામ', en: 'What they do' },
+    rolePlaceholder: { gu: 'દા.ત. કાર શોરૂમ, ગેરેજ, જૂની ગાડી', en: 'e.g. Car showroom, garage, used cars' },
+  },
+  {
     id: 'political',
     label: { gu: 'રાજકીય પાર્ટી', en: 'Political parties' },
     roleLabel: { gu: 'પાર્ટી અને હોદ્દો', en: 'Party and post' },
@@ -119,7 +150,7 @@ export const SAMAJ_DIRECTORY: DirectoryCategory[] = [
     id: 'other',
     label: { gu: 'અન્ય સેવા', en: 'Other services' },
     roleLabel: { gu: 'શેનું કામ / ક્યાં', en: 'Work / where' },
-    rolePlaceholder: { gu: 'દા.ત. ઇલેક્ટ્રિશિયન, વરાછા', en: 'e.g. Electrician, Varachha' },
+    rolePlaceholder: { gu: 'દા.ત. કેટરિંગ, વરાછા', en: 'e.g. Catering, Varachha' },
   },
 ];
 

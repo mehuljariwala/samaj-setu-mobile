@@ -117,6 +117,9 @@ begin
   perform pg_temp.ok(pg_temp.refused(null,
       $q$select public.add_samaj_directory_entry('home_business', 'કોઈ બહેન', 'ટિફિન', '9876543210', null)$q$) is null,
     'the address may be left out, and home businesses are a group');
+  perform pg_temp.ok((select bool_and(app.is_directory_category(g))
+                        from unnest(array['finance', 'electrical', 'media', 'travel', 'vehicles', 'other']) g),
+    'the groups taken out of other services exist (20261227000200), and other services stays');
 
   -- ------------------------------------------------- an admin adds at once ---
   perform pg_temp.as_user(v_admin);

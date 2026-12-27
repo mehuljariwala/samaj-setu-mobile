@@ -36,7 +36,7 @@ export function ProgramBanner({ lang }: { lang: Lang }) {
       <svg className="program-flags" viewBox="0 0 320 22" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
         <path d="M0 3 H320" stroke="#fff" strokeOpacity="0.5" />
         {Array.from({ length: 16 }, (_, i) => (
-          <path key={i} d={`M${i * 20 + 2} 3 h16 l-8 15 Z`} fill={FLAGS[i % FLAGS.length]} />
+          <path key={i} d={`M${i * 20 + 2} 3 h16 l-8 15 Z`} fill={FLAGS[i % FLAGS.length]} style={{ animationDelay: `${i * 0.14 - 3}s` }} />
         ))}
       </svg>
       <ProgramDate lang={lang} start={program.start} />
