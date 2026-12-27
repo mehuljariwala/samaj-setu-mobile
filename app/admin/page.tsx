@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { BookUser, CalendarClock, ChevronRight, CopyCheck, Megaphone, RotateCcw, Search, Shield, Users } from 'lucide-react';
+import { BookUser, Briefcase, CalendarClock, ChevronRight, CopyCheck, Megaphone, RotateCcw, Search, Shield, Users } from 'lucide-react';
 
 import { AppShell } from '@/components/app/shell';
 import { FreePlanUsageCard } from '@/components/app/free-plan-usage';
@@ -7,6 +7,7 @@ import { AdminCaughtUpArt } from '@/components/onboarding/art';
 import { isAdmin, loadAdminPage } from '@/lib/data/guards';
 import { getFamilyCounts, getFamilyQueue, getFreePlanUsage, type FamilyFilter } from '@/lib/data/admin';
 import { listWaitingDirectory } from '@/lib/data/directory';
+import { listJobs } from '@/lib/data/jobs';
 import { familyTag, identityStage, rowHref } from '@/lib/family-stages';
 import { translator } from '@/lib/i18n';
 import { PHOTO_BYTES_PER_DAY } from '@/lib/photo-link';
@@ -43,12 +44,13 @@ export default async function AdminPage({
   const page = Math.min(10, Math.max(1, Number(params.page) || 1));
   const limit = PAGE * page;
 
-  const [counts, rows, usage, directoryWaiting] = await Promise.all([
+  const [counts, rows, usage, directoryWaiting, jobsWaiting] = await Promise.all([
     getFamilyCounts(),
     getFamilyQueue({ filter, query, limit }),
     getFreePlanUsage(),
     // Admins only; a moderator simply does not get the row.
     listWaitingDirectory().then((list) => list.length, () => null),
+    isAdmin(context) ? listJobs().then((list) => list.filter((job) => job.waiting).length, () => null) : null,
   ]);
 
   const hrefFor = (key: FamilyFilter, nextPage = 1) => {
@@ -93,6 +95,22 @@ export default async function AdminPage({
               </small>
             </span>
             {directoryWaiting > 0 && <i className="admin-link-count">{directoryWaiting}</i>}
+            <ChevronRight size={19} />
+          </Link>
+        )}
+
+        {jobsWaiting !== null && (
+          <Link className="admin-link-row" href="/naukri">
+            <span className="admin-account-icon"><Briefcase size={18} /></span>
+            <span>
+              <b>{t('નોકરી', 'Jobs')}</b>
+              <small>
+                {jobsWaiting
+                  ? t(`${jobsWaiting} જાહેરાત મંજૂરી માટે બાકી`, `${jobsWaiting} job(s) waiting for approval`)
+                  : t('મંજૂરી માટે કોઈ જાહેરાત બાકી નથી', 'No jobs waiting for approval')}
+              </small>
+            </span>
+            {jobsWaiting > 0 && <i className="admin-link-count">{jobsWaiting}</i>}
             <ChevronRight size={19} />
           </Link>
         )}

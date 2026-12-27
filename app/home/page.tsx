@@ -7,6 +7,7 @@ import {
 import { AddressPopup } from '@/components/app/address-popup';
 import { AnnouncementBanner } from '@/components/app/announcement-banner';
 import { PhoneAlerts } from '@/components/app/phone-alerts';
+import { ProgramBanner } from '@/components/app/program-banner';
 import { AppShell } from '@/components/app/shell';
 import { SamajDirectory } from '@/components/app/samaj-directory';
 import { unreadAnnouncement } from '@/lib/data/announcements';
@@ -15,6 +16,7 @@ import { directoryCounts } from '@/lib/data/directory';
 import { loadMemberPage } from '@/lib/data/guards';
 import { translator } from '@/lib/i18n';
 import { VAPID_PUBLIC_KEY } from '@/lib/push';
+import { SAMAJ_SECTIONS } from '@/lib/samaj-sections';
 import type { CandidateSummary } from '@/lib/data/session';
 import type { T } from '@/lib/i18n';
 
@@ -114,6 +116,19 @@ export default async function HomePage() {
               </span>
               <b>{tile.title}</b>
               <small>{tile.note}</small>
+              <ChevronRight size={17} className="member-tile-go" />
+            </Link>
+          ))}
+        </div>
+
+        <h2 className="admin-h2">{t('સમાજ માટે', 'For the samaj')}</h2>
+        <ProgramBanner lang={lang} />
+        <div className="member-tiles">
+          {SAMAJ_SECTIONS.filter((section) => !section.tab).map(({ href, tone, Icon, title, note }) => (
+            <Link key={href} href={href} className={`member-tile ${tone}`}>
+              <span><Icon size={20} /></span>
+              <b>{t(title.gu, title.en)}</b>
+              <small>{t(note.gu, note.en)}</small>
               <ChevronRight size={17} className="member-tile-go" />
             </Link>
           ))}

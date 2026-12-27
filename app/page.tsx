@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { redirect } from 'next/navigation';
 
 import { JsonLd } from '@/components/app/json-ld';
+import { ProgramBanner } from '@/components/app/program-banner';
 import { AppShell } from '@/components/app/shell';
 import { Choose } from '@/components/onboarding/choose';
 import { loadPublicPage, homeFor } from '@/lib/data/guards';
@@ -27,8 +28,8 @@ const SITE = {
 };
 
 /**
- * The opening screen, for a visitor who is not signed in: two choices, the
- * marriage bureau (/jivansathi) and the samaj directory (/samaj).
+ * The opening screen, for a visitor who is not signed in: the samaj's next
+ * program and a tile for each thing it offers (lib/samaj-sections.ts).
  *
  * A signed-in account never sees this: the server already knows its access
  * state, so it is sent to the screen that state owns. The prototype had to do
@@ -42,7 +43,7 @@ export default async function WelcomePage() {
   return (
     <AppShell lang={lang} context={context}>
       <JsonLd data={SITE} />
-      <Choose lang={lang} />
+      <Choose lang={lang} banner={<ProgramBanner lang={lang} />} />
     </AppShell>
   );
 }

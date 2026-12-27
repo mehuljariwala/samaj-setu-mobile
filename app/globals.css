@@ -641,6 +641,7 @@ button:disabled { cursor: not-allowed; }
 :is(.review-screen, .admin-screen, .member-screen, .compact-bio).tone-rose { --tone: var(--brand); --tone-tint: var(--brand-tint); }
 :is(.review-screen, .admin-screen, .member-screen, .compact-bio).tone-gold { --tone: var(--gold); --tone-tint: var(--gold-tint); }
 :is(.review-screen, .admin-screen, .member-screen, .compact-bio).tone-green { --tone: var(--ok); --tone-tint: var(--ok-tint); }
+:is(.review-screen, .admin-screen, .member-screen, .compact-bio).tone-violet { --tone: #6d3fc7; --tone-tint: #efe8fd; }
 :is(.review-screen, .admin-screen, .member-screen, .compact-bio).tone-warn { --tone: var(--warn); --tone-tint: var(--warn-tint); }
 :is(.review-screen, .admin-screen, .member-screen, .compact-bio).tone-bad { --tone: var(--bad); --tone-tint: var(--bad-tint); }
 
@@ -2093,9 +2094,12 @@ body:has(.rules-sheet[open]) { overflow: hidden; }
   background: var(--surface);
   box-shadow: var(--sh-1);
 }
+/* An odd last tile takes the whole row rather than leaving a hole beside it. */
+.member-tile:last-child:nth-child(odd) { grid-column: 1 / -1; min-height: 0; }
 .member-tile.gold { --c: var(--gold); --c-tint: var(--gold-tint); }
 .member-tile.warn { --c: var(--warn); --c-tint: var(--warn-tint); }
 .member-tile.green { --c: var(--ok); --c-tint: var(--ok-tint); }
+.member-tile.violet { --c: #6d3fc7; --c-tint: #efe8fd; }
 .member-tile > span {
   position: relative;
   display: flex; align-items: center; justify-content: center;
@@ -2153,7 +2157,7 @@ body:has(.rules-sheet[open]) { overflow: hidden; }
 /* The samaj directory (20261206000200): a tile per kind of work, the people of
    one kind as call-able rows, and a form anyone can send. On home it sits
    beside the marriage bureau under two member chips; for everyone it is /samaj,
-   one of the opening screen's two choices. */
+   one of the opening screen's tiles. */
 /* The filter wraps all of home, so it lays out like .member-screen itself. */
 .samaj-dir, .samaj-dir-bureau { flex: 1 0 auto; display: flex; flex-direction: column; }
 .samaj-dir .member-chips { margin-top: 0; }
@@ -2235,31 +2239,151 @@ body:has(.rules-sheet[open]) { overflow: hidden; }
 .samaj-dir-trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 .samaj-dir-remove:focus-visible, .samaj-dir-add:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 
-/* The opening screen: the slogan and two big choices, the marriage bureau and
-   the samaj directory (components/onboarding/choose.tsx). */
-.choose-screen h1 { margin: 26px 0 0; font-size: 24px; font-weight: 800; line-height: 1.3; }
-.choose-list { display: grid; gap: 14px; margin: 16px 0 18px; padding: 0; list-style: none; }
-.choose-card {
-  --c: var(--brand); --c-tint: var(--brand-tint);
-  display: flex; align-items: center; gap: 14px;
-  min-height: 132px; padding: 18px 16px;
-  border: 1.5px solid color-mix(in srgb, var(--c) 28%, var(--line));
-  border-radius: 26px;
-  background: linear-gradient(135deg, var(--c-tint), var(--surface) 70%);
-  box-shadow: 0 14px 28px -22px color-mix(in srgb, var(--c) 80%, transparent);
+/* Jobs (components/app/job-board.tsx): a card per job, its two ways to get in
+   touch as wide buttons. The form and empty lines are the directory's. */
+.jobs { margin-top: 8px; }
+.jobs .member-chips { border: 0; min-width: 0; }
+.job-list { display: grid; gap: 12px; margin: 14px 0 0; padding: 0; list-style: none; }
+.job-list li {
+  padding: 14px 16px 16px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: var(--surface);
+  box-shadow: var(--sh-1);
 }
-.choose-card.tone-gold { --c: var(--gold); --c-tint: var(--gold-tint); }
-.choose-card:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.job-list li.waiting { border: 1.5px dashed var(--gold); background: var(--gold-tint); }
+.job-top { display: flex; align-items: center; gap: 10px; min-height: 40px; }
+.job-top small { flex: 1; color: var(--ink-3); font-size: 13px; }
+.job-kind {
+  padding: 4px 11px;
+  border-radius: var(--r-full);
+  background: var(--tone-tint); color: var(--tone);
+  font-size: 13px; font-weight: 800;
+}
+.job-list h3 { margin: 4px 0 6px; font-size: 19px; font-weight: 800; line-height: 1.35; overflow-wrap: anywhere; }
+.job-list p {
+  display: flex; align-items: flex-start; gap: 8px;
+  margin-top: 4px;
+  color: var(--ink-2); font-size: 15px; line-height: 1.5; overflow-wrap: anywhere;
+}
+.job-list p > svg { flex-shrink: 0; margin-top: 3px; color: var(--ink-3); }
+.job-list p.job-pay { color: var(--ink); font-weight: 700; }
+.job-list p.job-details { display: block; margin-top: 10px; white-space: pre-line; }
+.job-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+.job-actions > * {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 48px; padding: 0 12px;
+  border-radius: var(--r-full);
+  font-size: 15.5px; font-weight: 800;
+}
+.job-call { background: var(--tone); color: #fff; }
+.job-wa { background: #e5f6ec; color: #128c4b; }
+.job-actions a:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.job-safety {
+  display: flex; align-items: flex-start; gap: 8px;
+  margin-top: 18px;
+  color: var(--ink-3); font-size: 13.5px; line-height: 1.5;
+}
+.job-safety > svg { flex-shrink: 0; margin-top: 2px; }
+
+/* A program (lib/programs.ts): the next one as a festive banner on the opening
+   screen and home, and each in full, under its poster, on /karyakram. */
+.program-date {
+  display: grid; justify-items: center; flex-shrink: 0;
+  width: 74px; padding-bottom: 7px; overflow: hidden;
+  border-radius: 16px;
+  background: #fff; color: #16192a;
+  box-shadow: 0 6px 16px -8px rgb(22 25 42 / 55%);
+}
+.program-date small { width: 100%; padding: 3px 0; background: #c2185b; color: #fff; font-size: 13px; font-weight: 800; text-align: center; }
+.program-date b { font-size: 29px; font-weight: 800; line-height: 1.25; }
+.program-date span { font-size: 12.5px; font-weight: 700; line-height: 1.2; }
+.program-banner {
+  position: relative; overflow: hidden;
+  display: flex; align-items: center; gap: 14px;
+  margin-top: 14px; padding: 34px 16px 18px;
+  border-radius: 26px;
+  background: radial-gradient(circle at 88% 12%, rgb(251 191 36 / 38%), transparent 46%), linear-gradient(130deg, #4c1d95, #9d174d 58%, #b45309);
+  color: #fff;
+  box-shadow: 0 18px 34px -20px #9d174d;
+}
+.program-banner:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.program-flags { position: absolute; left: 0; top: 4px; width: 100%; height: 22px; }
+.program-what { flex: 1; min-width: 0; display: grid; justify-items: start; gap: 2px; }
+.program-what b { font-size: 20px; font-weight: 800; line-height: 1.3; }
+.program-what small { display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; }
+.program-what em, .program-head em {
+  padding: 2px 10px;
+  border-radius: var(--r-full);
+  background: #fde68a; color: #6b2106;
+  font-size: 12.5px; font-style: normal; font-weight: 800;
+}
+.program-go { flex-shrink: 0; }
+.program {
+  margin-top: 16px; overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: var(--surface);
+  box-shadow: var(--sh-1);
+}
+.program-poster { display: block; }
+.program-poster img { display: block; width: 100%; height: auto; }
+.program-body { padding: 16px; }
+.program-head { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }
+.program-head .program-date { border: 1px solid var(--line); }
+.program-head h3 { margin-top: 6px; font-size: 22px; font-weight: 800; line-height: 1.3; }
+.program-body p { display: flex; align-items: flex-start; gap: 9px; margin-top: 8px; font-size: 15.5px; line-height: 1.55; }
+.program-body p > svg { flex-shrink: 0; margin-top: 3px; color: var(--tone); }
+.program-body h4 { margin: 20px 0 10px; font-size: 16.5px; font-weight: 800; }
+.program-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 14px; padding: 0; list-style: none; }
+.program-tags li { padding: 5px 12px; border-radius: var(--r-full); background: var(--tone-tint); color: var(--tone); font-size: 13.5px; font-weight: 700; }
+.program-body p.program-about { margin-top: 12px; color: var(--ink-2); }
+.admin-h2 + .program-banner { margin: 0 0 10px; }
+
+/* The opening screen: the slogan, the next program, and a tile per thing the
+   samaj offers (components/onboarding/choose.tsx, lib/samaj-sections.ts). Two
+   to a row, however many there are. */
+.choose-screen h1 { margin: 24px 0 0; font-size: 23px; font-weight: 800; line-height: 1.3; }
+.choose-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 14px 0; padding: 0; list-style: none; }
+.choose-grid li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.choose-tile {
+  --c: var(--brand); --c-tint: var(--brand-tint);
+  position: relative;
+  display: flex; flex-direction: column; align-items: flex-start;
+  height: 100%; min-height: 158px; padding: 14px;
+  border: 1.5px solid color-mix(in srgb, var(--c) 24%, var(--line));
+  border-radius: 24px;
+  background: linear-gradient(150deg, var(--c-tint), var(--surface) 72%);
+  box-shadow: 0 14px 26px -22px color-mix(in srgb, var(--c) 80%, transparent);
+}
+.choose-tile.tone-gold { --c: var(--gold); --c-tint: var(--gold-tint); }
+.choose-tile.tone-green { --c: var(--ok); --c-tint: var(--ok-tint); }
+.choose-tile.tone-violet { --c: #6d3fc7; --c-tint: #efe8fd; }
+.choose-tile:focus-visible, .choose-login:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 .choose-icon {
-  display: grid; place-items: center; flex-shrink: 0;
-  width: 64px; height: 64px;
-  border-radius: 20px;
+  display: grid; place-items: center;
+  width: 52px; height: 52px; margin-bottom: 12px;
+  border-radius: 17px;
   background: var(--c); color: #fff;
 }
-.choose-text { flex: 1; min-width: 0; }
-.choose-text b { display: block; font-size: 22px; font-weight: 800; line-height: 1.3; }
-.choose-text small { display: block; margin-top: 4px; color: var(--ink-2); font-size: 15px; line-height: 1.45; }
-.choose-go { flex-shrink: 0; color: var(--c); }
+.choose-tile b { font-size: 18.5px; font-weight: 800; line-height: 1.3; }
+.choose-tile small { margin-top: 3px; color: var(--ink-2); font-size: 14px; line-height: 1.45; }
+.choose-go { position: absolute; right: 14px; top: 30px; color: var(--c); }
+.choose-login {
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--surface);
+}
+.choose-login > span:first-child { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 14px; background: var(--brand-tint); color: var(--brand); }
+.choose-login > span:nth-child(2) { flex: 1; min-width: 0; }
+.choose-login b { display: block; color: var(--brand); font-size: 16.5px; font-weight: 800; }
+.choose-login small { display: block; color: var(--ink-2); font-size: 14px; line-height: 1.4; }
+.choose-login > svg { flex-shrink: 0; color: var(--ink-3); }
+@media (prefers-reduced-motion: no-preference) {
+  .choose-grid li { animation: ob-rise 420ms var(--ease) calc(var(--i) * 60ms) backwards; }
+}
 .intro-back { margin-bottom: 10px; }
 
 /* Admin: names waiting for the directory. */

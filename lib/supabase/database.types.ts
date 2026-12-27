@@ -1018,6 +1018,54 @@ export type Database = {
           { foreignKeyName: "interests_to_candidate_id_fkey"; columns: ["to_candidate_id"]; isOneToOne: false; referencedRelation: "candidates"; referencedColumns: ["id"] },
         ];
       };
+      job_posts: {
+        Row: {
+          id: string;
+          title: string;
+          company: string;
+          place: string;
+          kind: string;
+          pay: string | null;
+          details: string | null;
+          phone: string;
+          added_by: string | null;
+          approved_at: string | null;
+          approved_by: string | null;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          title: string;
+          company: string;
+          place: string;
+          kind: string;
+          pay?: string | null;
+          details?: string | null;
+          phone: string;
+          added_by?: string | null;
+          approved_at?: string | null;
+          approved_by?: string | null;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          title?: string;
+          company?: string;
+          place?: string;
+          kind?: string;
+          pay?: string | null;
+          details?: string | null;
+          phone?: string;
+          added_by?: string | null;
+          approved_at?: string | null;
+          approved_by?: string | null;
+          created_at?: string;
+        };
+        Relationships: [
+          { foreignKeyName: "job_posts_added_by_fkey"; columns: ["added_by"]; isOneToOne: false; referencedRelation: "accounts"; referencedColumns: ["id"] },
+          { foreignKeyName: "job_posts_approved_by_fkey"; columns: ["approved_by"]; isOneToOne: false; referencedRelation: "accounts"; referencedColumns: ["id"] },
+        ];
+      };
       media_access_requests: {
         Row: {
           id: string;
@@ -1578,6 +1626,18 @@ export type Database = {
       };
     };
     Functions: {
+      add_job_post: {
+        Args: {
+          p_title?: string;
+          p_company?: string;
+          p_place?: string;
+          p_kind?: string;
+          p_phone?: string;
+          p_pay?: string;
+          p_details?: string;
+        };
+        Returns: boolean;
+      };
       add_samaj_directory_entry: {
         Args: {
           p_category?: string;
@@ -1605,6 +1665,12 @@ export type Database = {
       admin_announcements: {
         Args: Record<PropertyKey, never>;
         Returns: Json;
+      };
+      admin_approve_job_post: {
+        Args: {
+          p_id?: string;
+        };
+        Returns: undefined;
       };
       admin_approve_samaj_directory_entry: {
         Args: {
@@ -1960,6 +2026,10 @@ export type Database = {
         };
         Returns: undefined;
       };
+      job_posts: {
+        Args: Record<PropertyKey, never>;
+        Returns: { id: string | null; title: string | null; company: string | null; place: string | null; kind: string | null; pay: string | null; details: string | null; phone: string | null; posted_at: string | null; waiting: boolean | null; removable: boolean | null }[];
+      };
       list_interests: {
         Args: {
           p_candidate_id?: string;
@@ -2037,6 +2107,12 @@ export type Database = {
           p_is_primary?: boolean;
         };
         Returns: string;
+      };
+      remove_job_post: {
+        Args: {
+          p_id?: string;
+        };
+        Returns: undefined;
       };
       remove_samaj_directory_entry: {
         Args: {

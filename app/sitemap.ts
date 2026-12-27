@@ -11,6 +11,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page('/samaj', 0.9),
     ...DIRECTORY_CATEGORY_IDS.map((k) => page(`/samaj?k=${k}`, 0.7)),
     page('/jivansathi', 0.8),
+    page('/naukri', 0.8),
+    page('/karyakram', 0.8),
     page('/support', 0.6),
     page('/donate', 0.5),
   ];
