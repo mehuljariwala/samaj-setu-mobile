@@ -1,4 +1,4 @@
-import { BookUser, Briefcase, CalendarDays, HeartHandshake, Store } from 'lucide-react';
+import { BookUser, Briefcase, CalendarDays, HeartHandshake } from 'lucide-react';
 
 import type { Bilingual } from '@/lib/samaj-directory';
 
@@ -9,7 +9,7 @@ import type { Bilingual } from '@/lib/samaj-directory';
  */
 export const SAMAJ_SECTIONS: {
   href: string;
-  tone: 'rose' | 'gold' | 'green' | 'violet' | 'blue';
+  tone: 'rose' | 'gold' | 'green' | 'violet';
   Icon: typeof BookUser;
   title: Bilingual;
   note: Bilingual;
@@ -44,12 +44,5 @@ export const SAMAJ_SECTIONS: {
     Icon: CalendarDays,
     title: { gu: 'કાર્યક્રમ', en: 'Programs' },
     note: { gu: 'સમાજના આવનારા કાર્યક્રમ', en: 'What the samaj has coming up' },
-  },
-  {
-    href: '/catalog',
-    tone: 'blue',
-    Icon: Store,
-    title: { gu: 'બિઝનેસ કેટલોગ', en: 'Business catalogs' },
-    note: { gu: 'કેક, મહેંદી, સાડી... તમારા બિઝનેસના ફોટા અને ભાવ બધાને બતાવો', en: 'Cakes, mehndi, sarees... show everyone your photos and prices' },
   },
 ];

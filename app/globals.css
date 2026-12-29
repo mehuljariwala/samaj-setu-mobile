@@ -2121,7 +2121,6 @@ body:has(.rules-sheet[open]) { overflow: hidden; }
 .member-tile.warn { --c: var(--warn); --c-tint: var(--warn-tint); }
 .member-tile.green { --c: var(--ok); --c-tint: var(--ok-tint); }
 .member-tile.violet { --c: #6d3fc7; --c-tint: #efe8fd; }
-.member-tile.blue { --c: #2f5fb3; --c-tint: #e6eefc; }
 .member-tile > span {
   position: relative;
   display: flex; align-items: center; justify-content: center;
@@ -2463,7 +2462,6 @@ body:has(.rules-sheet[open]) { overflow: hidden; }
 .choose-tile.tone-gold { --c: var(--gold); --c-tint: var(--gold-tint); }
 .choose-tile.tone-green { --c: var(--ok); --c-tint: var(--ok-tint); }
 .choose-tile.tone-violet { --c: #6d3fc7; --c-tint: #efe8fd; }
-.choose-tile.tone-blue { --c: #2f5fb3; --c-tint: #e6eefc; }
 .choose-tile:focus-visible, .choose-login:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 .choose-icon {
   display: grid; place-items: center;
