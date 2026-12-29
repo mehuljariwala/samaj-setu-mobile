@@ -7,8 +7,9 @@ import { SAMAJ } from '@/lib/org';
 
 /**
  * Past the samaj's age limit the site is closed, and there is a WhatsApp group
- * instead (2026-12-27). Shown when registering and on the login page, where
- * logging out also leads, never on the opening screen; `alert` once a birth date past the limit has been entered.
+ * instead (2026-12-27). Shown when registering and to a switched-off family, not
+ * on the opening screen or the login page; `alert` once a birth date past the
+ * limit has been entered.
  */
 export function AgeNotice({ lang, alert = false }: { lang: Lang; alert?: boolean }) {
   const t = translator(lang);

@@ -6,7 +6,6 @@ import { useRouter } from 'next/navigation';
 import { ArrowLeft, ArrowRight, Check, CircleHelp, Eye, EyeOff, LogIn } from 'lucide-react';
 
 import { signInAction } from '@/app/actions/auth';
-import { AgeNotice } from '@/components/app/age-notice';
 import type { ActionResult } from '@/lib/data/errors';
 import type { Lang } from '@/lib/i18n';
 import { translator } from '@/lib/i18n';
@@ -193,8 +192,6 @@ export function AuthForm({ lang }: { lang: Lang }) {
           )}{' '}
           <Link href="/support">{t('કોને ફોન કરવો', 'Who to call')}</Link>
         </p>
-
-        <AgeNotice lang={lang} />
       </div>
     </form>
   );
