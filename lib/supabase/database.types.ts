@@ -2384,7 +2384,7 @@ export type Database = {
       application_status: "draft" | "submitted" | "under_review" | "correction_requested" | "approved" | "rejected" | "withdrawn";
       contact_kind: "self" | "father" | "mother" | "guardian";
       duplicate_status: "open" | "confirmed" | "not_duplicate";
-      eligibility_verdict: "eligible" | "insufficient_information" | "excluded_self" | "excluded_same_household" | "excluded_gender" | "excluded_shared_mosal" | "excluded_sub_community" | "excluded_sect" | "excluded_blocked" | "not_discoverable";
+      eligibility_verdict: "eligible" | "insufficient_information" | "excluded_self" | "excluded_same_household" | "excluded_gender" | "excluded_shared_mosal" | "excluded_sub_community" | "excluded_sect" | "excluded_blocked" | "not_discoverable" | "excluded_age_gap";
       gender: "male" | "female";
       identity_status: "unverified" | "pending" | "correction_requested" | "verified" | "rejected" | "suspended";
       interest_status: "pending" | "accepted" | "declined" | "withdrawn" | "expired";

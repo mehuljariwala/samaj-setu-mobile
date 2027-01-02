@@ -11,23 +11,23 @@ function indiaToday(now: Date): string {
 }
 
 /**
- * The same day `years` years ago. 18 and 30 years before a leap year is never
- * one, so 29 February becomes the 28th, as Postgres makes it.
+ * The same day `years` years ago. 18 years before a leap year is never one, so
+ * 29 February becomes the 28th, as Postgres makes it.
  */
 function yearsAgo(years: number, now: Date): string {
   const today = indiaToday(now);
   return `${Number(today.slice(0, 4)) - years}${today.slice(4).replace('-02-29', '-02-28')}`;
 }
 
-/** The samaj's ages for a new registration: 18 at least, and the 30th birthday is the last day (32nd until 2026-12-27). */
-export const JOIN_AGE = { min: 18, max: 30 } as const;
+/** The samaj's youngest age for a new registration. There is no oldest (since 2027-01-02). */
+export const JOIN_AGE = 18;
 
 /**
  * Whether a new registration may use this birth date. The database checks the
- * same rule (app.join_age_ok); families registered before it keep their access.
+ * same rule (app.join_age_ok).
  */
 export function joinAgeOk(iso: string, now = new Date()): boolean {
-  return /^\d{4}-\d{2}-\d{2}$/.test(iso) && iso >= yearsAgo(JOIN_AGE.max, now) && iso <= yearsAgo(JOIN_AGE.min, now);
+  return /^\d{4}-\d{2}-\d{2}$/.test(iso) && iso <= yearsAgo(JOIN_AGE, now);
 }
 
 /**
@@ -37,5 +37,4 @@ export function joinAgeOk(iso: string, now = new Date()): boolean {
  * dates is not worth an unstable render.
  */
 const LOADED = new Date();
-export const LATEST_BIRTH_DATE = yearsAgo(JOIN_AGE.min, LOADED);
-export const EARLIEST_BIRTH_DATE = yearsAgo(JOIN_AGE.max, LOADED);
+export const LATEST_BIRTH_DATE = yearsAgo(JOIN_AGE, LOADED);

@@ -14,7 +14,6 @@ import {
   attachCertificateAction, attachIdentityDocumentAction, setSanatanAction, startRegistrationAction,
   updateRegistrationAction,
 } from '@/app/actions/registration';
-import { AgeNotice } from '@/components/app/age-notice';
 import { DocumentCapture } from '@/components/app/document-capture';
 import { RulesSheet } from '@/components/onboarding/rules-sheet';
 import { getSupabaseBrowserClient } from '@/lib/supabase/browser';
@@ -29,7 +28,7 @@ import { formatPhone } from '@/lib/org';
 import { JOIN_STEPS } from '@/lib/join-steps';
 import { isValidLocalPhone } from '@/lib/phone';
 import { RULES_VERSION } from '@/lib/rules';
-import { CITIES, EARLIEST_BIRTH_DATE, JOIN_AGE, LATEST_BIRTH_DATE, joinAgeOk } from '@/lib/candidate-details';
+import { CITIES, JOIN_AGE, LATEST_BIRTH_DATE, joinAgeOk } from '@/lib/candidate-details';
 import { sanatanLabel } from '@/components/biodata/model';
 
 const MIN_PASSWORD = 8;
@@ -217,8 +216,8 @@ export function JoinFlow({
       Icon: Smartphone,
       title: t('તમારું ખાતું બનાવો', 'Create your account'),
       lead: t(
-        `છોકરા કે છોકરીનું નામ, મોબાઇલ નંબર અને જન્મ તારીખ લખો. ઉંમર ${JOIN_AGE.max} વર્ષ સુધીની હોય તો જ પાસવર્ડ બનશે.`,
-        `Enter the boy’s or girl’s name, the mobile number and the date of birth. A password can be made only if they are ${JOIN_AGE.max} or younger.`,
+        `છોકરા કે છોકરીનું નામ, મોબાઇલ નંબર અને જન્મ તારીખ લખો. ઉંમર ${JOIN_AGE} વર્ષ કે તેથી વધુ હોવી જોઈએ.`,
+        `Enter the boy’s or girl’s name, the mobile number and the date of birth. They must be ${JOIN_AGE} or older.`,
       ),
     },
     {
@@ -259,10 +258,7 @@ export function JoinFlow({
   // A birth date already on an application stays allowed: the age limit is
   // for new registrations, not for families who registered before it.
   const birthOk = joinAgeOk(dateOfBirth) || (!!existing && dateOfBirth === existing.dateOfBirth);
-  const tooOld = !birthOk && !!dateOfBirth && dateOfBirth < EARLIEST_BIRTH_DATE;
-  const ageMessage = tooOld
-    ? t(`${JOIN_AGE.max} વર્ષથી વધુ ઉંમરના છોકરા-છોકરીની નોંધણી થતી નથી.`, `Boys and girls over ${JOIN_AGE.max} cannot be registered.`)
-    : t(`${JOIN_AGE.min} વર્ષથી ઓછી ઉંમરના છોકરા-છોકરીની નોંધણી થતી નથી.`, `Boys and girls under ${JOIN_AGE.min} cannot be registered.`);
+  const ageMessage = t(`${JOIN_AGE} વર્ષથી ઓછી ઉંમરના છોકરા-છોકરીની નોંધણી થતી નથી.`, `Boys and girls under ${JOIN_AGE} cannot be registered.`);
 
   /** Checks one screen; the server re-validates everything. */
   const problem = (at: number): [Field, string] | null => {
@@ -587,17 +583,15 @@ export function JoinFlow({
                   ref={birthRef}
                   id="birth"
                   type="date"
-                  // No `min`: Android's picker would not let an older date be chosen, so its notice would never show.
                   max={LATEST_BIRTH_DATE}
                   value={dateOfBirth}
                   onChange={(event) => { setDateOfBirth(event.target.value); setError(null); }}
                 />
               </div>
               {/* The password is offered only once the age is allowed (the samaj's rule). */}
-              {dateOfBirth && !birthOk && !tooOld && !error && (
+              {dateOfBirth && !birthOk && !error && (
                 <p role="alert" className="auth-error"><CircleHelp size={18} /><span>{ageMessage}</span></p>
               )}
-              {!birthOk && <AgeNotice lang={lang} alert={tooOld} />}
 
               {birthOk && (<>
               <label className="auth-label spaced" htmlFor="password">{t('પાસવર્ડ બનાવો', 'Create a password')}</label>
@@ -727,7 +721,6 @@ export function JoinFlow({
                   onChange={(event) => { setDateOfBirth(event.target.value); setError(null); }}
                 />
               </div>
-              {tooOld && <AgeNotice lang={lang} alert />}
 
               <label className="auth-label spaced" htmlFor="father">{t('પિતાનું પૂરું નામ', 'Father’s full name')}</label>
               <div className={`auth-input${invalid('fatherName', 'father_name')}`}>

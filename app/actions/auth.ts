@@ -43,7 +43,7 @@ export async function signUpAction(
     // database refuses the registration itself too (app.join_age_ok); this
     // only stops an account being made for someone who cannot register.
     if (!joinAgeOk(field(formData, 'dateOfBirth'))) {
-      throw new AppError('invalid', `Only boys and girls aged ${JOIN_AGE.min} to ${JOIN_AGE.max} can be registered.`, ['dateOfBirth']);
+      throw new AppError('invalid', `Only boys and girls aged ${JOIN_AGE} or more can be registered.`, ['dateOfBirth']);
     }
     if (password.length < MIN_PASSWORD) {
       throw new AppError('invalid', `Use at least ${MIN_PASSWORD} characters.`, ['password']);
